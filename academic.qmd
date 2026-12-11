@@ -1,5 +1,6 @@
 ---
-title: ""
+pagetitle: "Education & Training"
+title-block-style: none
 page-layout: full
 toc: false
 ---
@@ -29,12 +30,11 @@ toc: false
 
 <div class="acad-page-content">
 
-  <div class="page-hero acad-panel">
+  <header class="quarto-title-block page-hero acad-panel">
     <div class="content-section-impact" style="padding-top:0;padding-bottom:0;">
-      <p class="eyebrow">Academic</p>
       <h1 style="font-size:2rem;margin-bottom:0.3rem;">Education &amp; Training</h1>
     </div>
-  </div>
+  </header>
 
   <div class="content-section-impact acad-panel">
 
@@ -51,50 +51,22 @@ toc: false
         <div class="acad-inst">SRM University of Chennai</div>
         <div class="acad-yr">2015 – 2019</div>
       </div>
-      <div class="acad-card">
-        <div class="acad-icon">🏫</div>
-        <div class="acad-deg">High School (PCM + CS)</div>
-        <div class="acad-inst">Convent of Jesus and Mary, St. Anthony's Junior College, Agra</div>
-        <div class="acad-yr">2013 – 2015</div>
-      </div>
     </div>
 
-    <!-- ═══════════════════════════════════════════════
-         COURSEWORK
-    ═══════════════════════════════════════════════ -->
-    <div class="section-divider" style="margin-top:1.6rem;">Coursework</div>
+    <h2 class="section-divider">Selected coursework</h2>
+    <p>Statistical methods, program evaluation, experimental design, and nonprofits and philanthropy.</p>
 
-    <div class="pills-row">
-      <span class="pill pill-blue">Environmental Policy</span>
-      <span class="pill pill-teal">Statistical Methods for Policy Analysis</span>
-      <span class="pill pill-blue">Comparative Politics of Policy-Making</span>
-      <span class="pill pill-teal">Microeconomics I and II: Market Failure &amp; Public Economics</span>
-      <span class="pill pill-blue">Management &amp; Implementation in Developing Countries</span>
-      <span class="pill pill-teal">Nonprofits, Philanthropy &amp; Policy</span>
-      <span class="pill pill-sky">Advanced Regression / Program Evaluation Methods</span>
-      <span class="pill pill-blue">Ethics, Values &amp; Public Policy</span>
-      <span class="pill pill-sky">Corporate Social Responsibility &amp; Impact Investing</span>
-      <span class="pill pill-blue">Global Governance on the Brink</span>
-      <span class="pill pill-teal">Global Institutions: UN &amp; Beyond</span>
-      <span class="pill pill-sky">Effective Advocacy Communications</span>
-      <span class="pill pill-teal">Experimental Design &amp; Implementation</span>
-    </div>
-
-    <!-- ═══════════════════════════════════════════════
-         THESIS & RESEARCH
-    ═══════════════════════════════════════════════ -->
-    <div class="section-divider">Thesis &amp; research</div>
+    <h2 class="section-divider" id="research">Thesis &amp; research</h2>
 
     <div class="thesis-card">
       <div class="thesis-tag">M.P.P. Thesis · Georgetown McCourt School of Public Policy</div>
-      <div class="thesis-title">The Slaughterhouse Effect: Industrial Livestock Production and Gender-Based Violence Across OECD States</div>
-      <div class="thesis-desc">
-        Examines the structural link between the Livestock Production Index and gender-based violence across 38 OECD countries.
-        Combines pooled OLS with year fixed effects, synthetic control methods (Netherlands, treatment year 1995), and robustness
-        checks using female homicide rates as a time-varying alternative outcome. Surfaces the <strong>Reporting Paradox</strong> —
-        the finding that GBV data is largely time-invariant per country, pointing to systematic underreporting rather than a true
-        null effect.
-      </div>
+      <h3 class="thesis-title">Livestock Production Intensity and Patterns of Gender-Based Violence in OECD States</h3>
+      <p class="thesis-desc">
+        I examined the association between the Livestock Production Index and recorded gender-based violence in up to 38 OECD countries. I used pooled OLS with year fixed effects, explored a synthetic control for the Netherlands with 1995 as the comparison breakpoint, and checked whether the pattern held using female homicide rates as an alternative outcome.
+      </p>
+      <p class="thesis-desc">
+        The recorded violence measure showed little within-country change over time. That limits what the analysis can say about changes in violence. Inconsistent reporting is one possible explanation, and female homicide rates capture a narrower outcome.
+      </p>
       <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin:0.9rem 0 1rem;">
         <span class="pill pill-blue">Industrial and Animal Welfare Policy</span>
         <span class="pill pill-teal">Synthetic control</span>
@@ -108,28 +80,19 @@ toc: false
 
     <div class="thesis-card" style="margin-top:1.2rem;">
       <div class="thesis-tag">B.Tech. Thesis · SRM University of Chennai</div>
-      <div class="thesis-title">AI Model and App for Plant Disease Detection</div>
-      <div class="thesis-desc">
-        Developed a Python web app and a field-deployable, on-device machine learning model for real-time detection and
-        classification of plant diseases from leaf images. The convolutional neural network (CNN) achieved high accuracy
-        across multiple crop species and was designed to run on-device in low-connectivity agricultural settings. Combined
-        transfer learning with custom training data to improve generalization on limited samples.
-      </div>
-      <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin:0.9rem 0 1rem;">
-        <span class="pill pill-blue">Deep learning · CNN</span>
-        <span class="pill pill-teal">Python web app</span>
-        <span class="pill pill-sky">Agricultural tech</span>
-        <span class="pill pill-blue">Cost Effective</span>
-      </div>
+      <h3 class="thesis-title">AI Model and App for Plant Disease Detection</h3>
+      <p class="thesis-desc">
+        I developed a prototype to explore low-cost plant disease classification from leaf images. The accompanying iOS sample shows how Apple Vision and Core ML run image classification on a device.
+      </p>
       <div class="thesis-links">
-        <a href="https://github.com/AnuritaS/cropDiseaseDetection" target="_blank" rel="noopener" class="card-link">Reproducible code on GitHub →</a>
+        <a href="https://github.com/AnuritaS/plantDiseaseDetection" class="card-link">View the iOS sample on GitHub</a>
       </div>
     </div>
 
     <!-- ═══════════════════════════════════════════════
          CERTIFICATIONS
     ═══════════════════════════════════════════════ -->
-    <div class="section-divider">Certifications</div>
+    <h2 class="section-divider">Certifications</h2>
     <div class="cert-grid">
       <div class="cert-card">
         <div class="cert-icon">📜</div>

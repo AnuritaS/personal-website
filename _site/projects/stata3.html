@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="dcterms.date" content="2026-04-12">
-<meta name="description" content="Monte Carlo simulation across 13,000 regressions to demonstrate sampling noise, superpopulation inference, individual and cluster-level power calculations with ICC and attrition adjustments.">
+<meta name="description" content="A Stata exercise on finite-population sampling, Monte Carlo simulation, and power calculations for individual and school-level trials.">
 
-<title>Sampling Theory, Power Analysis &amp; Cluster RCT Design – Anu</title>
+<title>Sampling Theory, Power Analysis &amp; Cluster RCT Design – Anurita Srivastava</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -30,7 +30,6 @@ ul.task-list li input[type="checkbox"] {
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../site_libs/quarto-nav/headroom.min.js"></script>
-<link href="../assets/favicon.ico" rel="icon">
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -41,7 +40,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-bed68aced733183b81561b60a0182d41.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-0cbc46693a06170aa89b3c01272cac3e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -76,10 +75,13 @@ ul.task-list li input[type="checkbox"] {
 
 
 <link rel="stylesheet" href="../styles.css">
-<meta property="og:title" content="Anurita Srivastava — Program Manager">
-<meta property="og:description" content="Evidence-backed policy work across environment &amp; social policy, impact evaluation, and program design.">
-<meta property="og:image" content="../assets/project-stata3-thumb.png">
-<meta property="og:site_name" content="Anu">
+<meta property="og:title" content="Sampling Theory, Power Analysis &amp; Cluster RCT Design – Anurita Srivastava">
+<meta property="og:description" content="A Stata exercise on finite-population sampling, Monte Carlo simulation, and power calculations for individual and school-level trials.">
+<meta property="og:image" content="https://anuritas.github.io/personal-website/assets/project-stata3-thumb.png">
+<meta property="og:site_name" content="Anurita Srivastava">
+<meta property="og:image:height" content="972">
+<meta property="og:image:width" content="1620">
+<meta property="og:image:alt" content="Simulation charts for sampling and statistical power">
 </head>
 
 <body class="nav-fixed quarto-light">
@@ -90,7 +92,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">Anu</span>
+    <span class="navbar-title">Anurita Srivastava</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -103,16 +105,16 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../projects/index.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../work.html"> 
 <span class="menu-text">Work Experience</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../academic.html"> 
-<span class="menu-text">Academic</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../projects/index.html"> 
-<span class="menu-text">Projects</span></a>
+<span class="menu-text">Education</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../travel.html"> 
@@ -120,13 +122,13 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../extracurricular.html"> 
-<span class="menu-text">Off the clock</span></a>
+<span class="menu-text">Off the Clock</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
     <a class="nav-link" href="mailto:anurita.pm@gmail.com"> 
-<span class="menu-text">Email me ↗</span></a>
+<span class="menu-text">Email</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -144,10 +146,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#part-1-sampling-noise-in-a-fixed-population" id="toc-part-1-sampling-noise-in-a-fixed-population" class="nav-link active" data-scroll-target="#part-1-sampling-noise-in-a-fixed-population">Part 1: Sampling noise in a fixed population</a></li>
-  <li><a href="#part-2-sampling-noise-in-an-infinite-superpopulation" id="toc-part-2-sampling-noise-in-an-infinite-superpopulation" class="nav-link" data-scroll-target="#part-2-sampling-noise-in-an-infinite-superpopulation">Part 2: Sampling noise in an infinite superpopulation</a></li>
-  <li><a href="#part-3-individual-level-power-calculations" id="toc-part-3-individual-level-power-calculations" class="nav-link" data-scroll-target="#part-3-individual-level-power-calculations">Part 3: Individual-level power calculations</a></li>
-  <li><a href="#part-4-cluster-rct-design-icc-0.3" id="toc-part-4-cluster-rct-design-icc-0.3" class="nav-link" data-scroll-target="#part-4-cluster-rct-design-icc-0.3">Part 4: Cluster RCT design — ICC = 0.3</a></li>
+  <li><a href="#sampling-from-a-fixed-population" id="toc-sampling-from-a-fixed-population" class="nav-link active" data-scroll-target="#sampling-from-a-fixed-population">Sampling from a fixed population</a></li>
+  <li><a href="#sampling-from-a-superpopulation" id="toc-sampling-from-a-superpopulation" class="nav-link" data-scroll-target="#sampling-from-a-superpopulation">Sampling from a superpopulation</a></li>
+  <li><a href="#planning-an-individually-randomized-trial" id="toc-planning-an-individually-randomized-trial" class="nav-link" data-scroll-target="#planning-an-individually-randomized-trial">Planning an individually randomized trial</a></li>
+  <li><a href="#planning-a-school-level-cluster-trial" id="toc-planning-a-school-level-cluster-trial" class="nav-link" data-scroll-target="#planning-a-school-level-cluster-trial">Planning a school-level cluster trial</a></li>
   </ul>
 </nav>
     </div>
@@ -161,7 +163,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    Monte Carlo simulation across 13,000 regressions to demonstrate sampling noise, superpopulation inference, individual and cluster-level power calculations with ICC and attrition adjustments.
+    A Stata exercise on finite-population sampling, Monte Carlo simulation, and power calculations for individual and school-level trials.
   </div>
 </div>
 
@@ -194,115 +196,55 @@ ul.task-list li input[type="checkbox"] {
 <div class="proj-infobox">
   <div style="display:flex;gap:2rem;flex-wrap:wrap;">
     <div><div class="proj-label">Course</div><div class="proj-value">PPOL 6818 · Georgetown University</div></div>
-    <div><div class="proj-label">Total simulations</div><div class="proj-value">13,000 regressions</div></div>
+    <div><div class="proj-label">Sampling exercise</div><div class="proj-value">500 repetitions per sample size</div></div>
     <div><div class="proj-label">Tools</div><div class="proj-value">Stata, simulate, postfile</div></div>
-    <div><div class="proj-label">GitHub</div><div class="proj-value"><a href="https://github.com/gui2de/ppol6818-spring2026/pull/170" target="_blank">View code ↗</a></div></div>
+    <div><div class="proj-label">GitHub</div><div class="proj-value"><a href="https://github.com/gui2de/ppol6818-spring2026/pull/170" target="_blank" rel="noopener">View Stata code and assignment notes ↗</a></div></div>
   </div>
 </div>
-<section id="part-1-sampling-noise-in-a-fixed-population" class="level2">
-<h2 class="anchored" data-anchor-id="part-1-sampling-noise-in-a-fixed-population">Part 1: Sampling noise in a fixed population</h2>
-<p>Generated a fixed population of <strong>10,000 individuals</strong> with a true Y–X relationship (seed-fixed for reproducibility), then ran 500 regression simulations at four sample sizes to quantify how estimation precision changes as we draw larger subsamples from a bounded population.</p>
-<p><strong>Key finding:</strong> At N=10, beta estimates vary wildly across simulations despite being unbiased on average. At N=10,000 (the full population), all sampling variance disappears entirely — this is the finite-population ceiling.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Sample size (N)</th>
-<th>Mean β̂</th>
-<th>Avg. SEM</th>
-<th>95% CI width</th>
-<th>% significant</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>10</td>
-<td>≈ true β</td>
-<td>High</td>
-<td>Very wide</td>
-<td>~30–40%</td>
-</tr>
-<tr class="even">
-<td>100</td>
-<td>≈ true β</td>
-<td>Moderate</td>
-<td>Wide</td>
-<td>~70–80%</td>
-</tr>
-<tr class="odd">
-<td>1,000</td>
-<td>≈ true β</td>
-<td>Small</td>
-<td>Narrow</td>
-<td>~98%+</td>
-</tr>
-<tr class="even">
-<td><strong>10,000</strong></td>
-<td><strong>= true β</strong></td>
-<td><strong>Near zero</strong></td>
-<td><strong>Minimal</strong></td>
-<td><strong>100%</strong></td>
-</tr>
-</tbody>
-</table>
+<section id="sampling-from-a-fixed-population" class="level2">
+<h2 class="anchored" data-anchor-id="sampling-from-a-fixed-population">Sampling from a fixed population</h2>
+<p>I generated one fixed population of 10,000 observations with a data-generating slope of 1.5. At each of four sample sizes (10, 100, 1,000, and 10,000), the Stata script draws 500 samples without replacement and fits an OLS regression.</p>
+<p>The fitted slopes become less variable across draws as the sample grows. At 10,000 observations every draw includes the same records, so the fitted slope is identical across draws. It is the slope of this particular finite population, which can differ from 1.5. The conventional OLS standard error from that regression estimates model-based uncertainty and can still be positive.</p>
 </section>
-<section id="part-2-sampling-noise-in-an-infinite-superpopulation" class="level2">
-<h2 class="anchored" data-anchor-id="part-2-sampling-noise-in-an-infinite-superpopulation">Part 2: Sampling noise in an infinite superpopulation</h2>
-<p>Extended the simulation to an infinite superpopulation DGP — generating <strong>fresh data each run</strong> — across <strong>26 sample sizes</strong>: all 20 powers of 2 (4 → 524,288) plus N = 10, 100, 1,000, 10,000, 100,000, and 1,000,000.</p>
-<p><strong>Why superpopulation allows N = 1,000,000:</strong> In Part 1 the population is capped at 10,000. The superpopulation DGP draws from an infinite distribution each run — sample size is unbounded.</p>
-<p><strong>SEM difference:</strong> In the superpopulation, variance shrinks as 1/√N but never hits zero. At the same N, superpopulation SEM is slightly larger than fixed-population SEM, because the fixed population’s known finite structure removes a layer of uncertainty.</p>
+<section id="sampling-from-a-superpopulation" class="level2">
+<h2 class="anchored" data-anchor-id="sampling-from-a-superpopulation">Sampling from a superpopulation</h2>
+<p>I also regenerated the observations independently in each repetition. The script draws 500 samples at each of 26 sample sizes, for 13,000 regressions in this part of the exercise. With independent draws and the specified linear model, the slope’s standard error falls approximately in proportion to one over the square root of sample size. The corresponding variance falls approximately in proportion to one over the sample size.</p>
 </section>
-<section id="part-3-individual-level-power-calculations" class="level2">
-<h2 class="anchored" data-anchor-id="part-3-individual-level-power-calculations">Part 3: Individual-level power calculations</h2>
-<p>Designed a DGP where Y ~ N(0,1), treatment effect = <strong>0.1 SD</strong> (uniform 0.0–0.2 SD), 50/50 treatment-control split. Calculated minimum sample sizes for <strong>80% power</strong> under three scenarios:</p>
-<div class="grid-3" style="margin:1rem 0;">
-  <div class="stat-card">
-    <div class="stat-number">~3,142</div>
-    <div class="stat-label">Baseline N (80% power, 0.1 SD effect)</div>
-  </div>
-  <div class="stat-card stat-card-teal">
-    <div class="stat-number">~3,697</div>
-    <div class="stat-label">After 15% attrition (+18% larger)</div>
-  </div>
-  <div class="stat-card">
-    <div class="stat-number">~4,190</div>
-    <div class="stat-label">30% treatment arm (unequal split)</div>
-  </div>
-</div>
-<p><strong>Attrition:</strong> Losing 15% of participants symmetrically inflates required sample by ~18% — you must recruit enough to <em>still have sufficient power after dropout</em>.</p>
-<p><strong>Unequal arms:</strong> Shifting to 30/70 treatment-control requires a larger total N. The smaller arm is the binding constraint on precision. The 50/50 split is always the most efficient design for a fixed total N.</p>
+<section id="planning-an-individually-randomized-trial" class="level2">
+<h2 class="anchored" data-anchor-id="planning-an-individually-randomized-trial">Planning an individually randomized trial</h2>
+<p>I used Stata’s two-sample power calculation with unit outcome standard deviation, an average effect of 0.1 standard deviations, a two-sided 5% test, and a target of 80% power. Under these assumptions, equal allocation requires approximately 3,142 participants. With 15% expected attrition in both groups, that becomes roughly 3,700 recruits. With 30% assigned to treatment and 70% to control, the same calculation requires about 3,740 participants before any attrition adjustment.</p>
+<p>Equal allocation is most efficient here because the two arms are assumed to have equal outcome variance and equal cost per participant. The attrition adjustment preserves the expected sample size. Differential dropout can still bias the comparison.</p>
 </section>
-<section id="part-4-cluster-rct-design-icc-0.3" class="level2">
-<h2 class="anchored" data-anchor-id="part-4-cluster-rct-design-icc-0.3">Part 4: Cluster RCT design — ICC = 0.3</h2>
-<p>Designed a school-based intervention where treatment is assigned at the <strong>school level</strong> — not student level. Treatment effect = 0.2 SD (uniform 0.15–0.25 SD), ICC/ρ ≈ 0.3.</p>
-<p><strong>Design effect at 15 students/school:</strong> DEFF = 1 + (15–1) × 0.3 = <strong>5.2</strong> — meaning you need roughly 5× as many observations as an individual-level RCT.</p>
-<p><strong>Power plateaus quickly:</strong> With 200 schools fixed, power reaches ~80% around 8–16 students/school. Beyond that, adding students yields near-zero gains due to high ICC.</p>
+<section id="planning-a-school-level-cluster-trial" class="level2">
+<h2 class="anchored" data-anchor-id="planning-a-school-level-cluster-trial">Planning a school-level cluster trial</h2>
+<p>Treatment is assigned at the school level. With 15 students per school and an intraclass correlation (ICC) of 0.3, the design effect is 5.2 under equal cluster sizes. Additional students within the same school share some of the same variation, so each extra student contributes less information than an independent observation.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 27%">
+<col style="width: 36%">
+<col style="width: 36%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Scenario</th>
-<th>Schools needed</th>
-<th>Total students</th>
+<th>Planning scenario</th>
+<th style="text-align: right;">Effect used for power</th>
+<th style="text-align: right;">Total schools</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Full compliance (100% uptake)</td>
-<td>~100 schools</td>
-<td>~1,500</td>
+<td>Full adoption</td>
+<td style="text-align: right;">0.20 outcome standard deviations</td>
+<td style="text-align: right;">274</td>
 </tr>
 <tr class="even">
-<td><strong>70% adoption (partial compliance)</strong></td>
-<td><strong>~145 schools</strong></td>
-<td><strong>~2,175</strong></td>
+<td>70% adoption in assigned treatment schools</td>
+<td style="text-align: right;">0.14 outcome standard deviations</td>
+<td style="text-align: right;">About 560</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Partial compliance finding:</strong> When only 70% of assigned schools implement the intervention, the required school count rises by <strong>~45%</strong>. Non-compliance is a design problem, not just a fidelity problem.</p>
+<p>The estimates come from the linked Stata assignment and assume equal allocation, 15 students per school, ICC of 0.3, and 80% power. The second scenario models the effect of assignment as 70% of the full-adoption effect. It assumes no uptake among controls and no effect of assignment except through uptake.</p>
 <div class="proj-notebox">
   <div class="proj-notebox-title">Skills demonstrated</div>
   <div class="pills-row">
@@ -394,7 +336,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/anuritas\.github\.io\/personal-website\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -725,30 +667,27 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026 Anurita Srivastava · Made with Dribbble and Claude.ai ❤</p>
+<p>© 2026 Anurita Srivastava</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
     </div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
-    <li class="nav-item compact">
+    <li class="nav-item">
     <a class="nav-link" href="https://github.com/AnuritaS">
-      <i class="bi bi-github" role="img">
-</i> 
-    </a>
+<p>GitHub</p>
+</a>
   </li>  
-    <li class="nav-item compact">
+    <li class="nav-item">
     <a class="nav-link" href="https://www.linkedin.com/in/anurita-srivastava/">
-      <i class="bi bi-linkedin" role="img">
-</i> 
-    </a>
+<p>LinkedIn</p>
+</a>
   </li>  
-    <li class="nav-item compact">
+    <li class="nav-item">
     <a class="nav-link" href="mailto:anurita.pm@gmail.com">
-      <i class="bi bi-envelope" role="img">
-</i> 
-    </a>
+<p>Email</p>
+</a>
   </li>  
 </ul>
     </div>
@@ -798,114 +737,9 @@ ul.task-list li input[type="checkbox"] {
     applyTheme(initial);
   }
 
-  // ── HERO SCROLL — pinned crossfade (breedlove.xyz-style) ─────
-  // hero-section is pinned via CSS position:sticky for one extra
-  // viewport's worth of scroll (see .hero-pin-wrap height). While
-  // pinned, this fades the intro layer out and the detail layer
-  // (bio/CTAs/stats) in, directly over the photo, plus a slow
-  // background zoom. Once progress hits 1 the section unpins and
-  // the rest of the page scrolls normally.
-  function initScrollZoom() {
-    var heroBg = document.getElementById("hero-bg-zoom");
-    var intro  = document.getElementById("hero-layer-intro");
-    var detail = document.getElementById("hero-layer-detail");
-    if (!heroBg) return;
-
-    var ticking = false;
-
-    function update() {
-      var scrollY  = window.scrollY || window.pageYOffset;
-      var viewportH = window.innerHeight || 1;
-      // progress 0 → 1 across the one extra viewport of scroll room
-      var progress = Math.min(Math.max(scrollY / viewportH, 0), 1);
-
-      var bgScale = 1 + progress * 0.18;
-      heroBg.style.transform = "scale(" + bgScale.toFixed(3) + ")";
-      heroBg.style.transformOrigin = "center center";
-
-      if (intro) {
-        var introOpacity = Math.max(1 - progress * 1.4, 0);
-        intro.style.opacity   = introOpacity.toFixed(3);
-        intro.style.transform = "translateY(" + (-(progress * 24)).toFixed(1) + "px)";
-        intro.style.pointerEvents = introOpacity < 0.05 ? "none" : "auto";
-      }
-
-      if (detail) {
-        detail.style.opacity   = progress.toFixed(3);
-        detail.style.transform = "translateY(" + ((1 - progress) * 16).toFixed(1) + "px)";
-        detail.style.pointerEvents = progress > 0.4 ? "auto" : "none";
-      }
-
-      ticking = false;
-    }
-
-    window.addEventListener("scroll", function () {
-      if (!ticking) { requestAnimationFrame(update); ticking = true; }
-    }, { passive: true });
-    window.addEventListener("resize", function () {
-      if (!ticking) { requestAnimationFrame(update); ticking = true; }
-    }, { passive: true });
-
-    heroBg.style.willChange = "transform";
-    update();
-  }
-
-  // ── GALAXY CONSTELLATION TOOLTIPS ────────────────────────────
-  function initGalaxyTooltips() {
-    var svg = document.querySelector(".constellation-svg");
-    if (!svg) return;
-    var tooltip = document.getElementById("galaxy-tooltip");
-    if (!tooltip) return;
-
-    var stars = svg.querySelectorAll(".star-dot");
-    stars.forEach(function (star) {
-      star.style.cursor = "pointer";
-
-      star.addEventListener("mouseenter", function (e) {
-        var stat = star.getAttribute("data-stat");
-        var ctx  = star.getAttribute("data-ctx");
-        if (!stat) return;
-
-        tooltip.innerHTML =
-          "<strong class='gtip-stat'>" + stat + "</strong>" +
-          "<span class='gtip-ctx'>" + ctx + "</span>";
-
-        // Center the tooltip in the galaxy wrapper
-        var wrap = svg.closest(".galaxy-impact");
-        var wW = wrap.offsetWidth;
-        var wH = wrap.offsetHeight;
-        var tipW = 220;
-        var tipH = 80;
-        var left = (wW - tipW) / 2;
-        var top  = (wH - tipH) / 2;
-
-        tooltip.style.left    = left + "px";
-        tooltip.style.top     = top  + "px";
-        tooltip.style.width   = tipW + "px";
-        tooltip.style.opacity = "1";
-        tooltip.style.transform = "translateY(0) scale(1)";
-
-        // Glow the hovered star
-        star.setAttribute("r", parseFloat(star.getAttribute("r")) * 1.55 + "");
-      });
-
-      star.addEventListener("mouseleave", function () {
-        tooltip.style.opacity = "0";
-        tooltip.style.transform = "translateY(4px)";
-        // Reset radius (stored in data attribute)
-        var origR = star.getAttribute("data-orig-r");
-        if (origR) { star.setAttribute("r", origR); }
-      });
-
-      // Store original radius once
-      star.setAttribute("data-orig-r", star.getAttribute("r"));
-    });
-  }
-
   // ── CUSTOM CAT CURSOR (cat face only — no paw swap) ──────────
   function initCatCursor() {
-    var isTouch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-    if (isTouch) return;
+    if (!window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
 
     document.documentElement.classList.add("has-custom-cursor");
 
@@ -1000,40 +834,24 @@ ul.task-list li input[type="checkbox"] {
     animateCursor();
   }
 
-  // ── GALAXY IMPACT FILTER TABS ─────────────────────────────────
-  // Clicking a category tab dims every cluster except the one
-  // selected, similar to the tabbed "Impact" stat board pattern.
-  function initGalaxyFilters() {
-    var tabs = document.querySelectorAll(".impact-filter-tab");
-    if (!tabs.length) return;
-    var svg = document.querySelector(".constellation-svg");
-    if (!svg) return;
-
-    tabs.forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        tabs.forEach(function (t) { t.classList.remove("on"); });
-        tab.classList.add("on");
-        var cluster = tab.getAttribute("data-cluster");
-
-        svg.querySelectorAll("[data-cluster]").forEach(function (group) {
-          if (cluster === "all" || group.getAttribute("data-cluster") === cluster) {
-            group.style.opacity = "1";
-            group.style.pointerEvents = "";
-          } else {
-            group.style.opacity = "0.12";
-            group.style.pointerEvents = "none";
-          }
-        });
-      });
-    });
+  function improveNavigation() {
+    var main = document.getElementById("quarto-document-content");
+    if (main) {
+      main.tabIndex = -1;
+      var skip = document.createElement("a");
+      skip.className = "skip-link";
+      skip.href = "#quarto-document-content";
+      skip.textContent = "Skip to content";
+      document.body.prepend(skip);
+    }
+    var toggle = document.querySelector(".navbar-toggler");
+    if (toggle) toggle.removeAttribute("role");
   }
 
   // ── BOOT ────────────────────────────────────────────────────
   function init() {
+    improveNavigation();
     injectToggleButton();
-    initScrollZoom();
-    initGalaxyTooltips();
-    initGalaxyFilters();
     initCatCursor();
   }
 

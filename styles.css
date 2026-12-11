@@ -12,22 +12,6 @@
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
 }
 
-/* ── Hero layout ── */
-.hero-inner {
-  display: flex;
-  gap: 3rem;
-  align-items: flex-start;
-  max-width: 900px;
-  margin: 0 auto;
-}
-.hero-left { flex: 1; }
-.hero-right { display: flex; flex-direction: column; gap: 0.6rem; min-width: 160px; }
-
-@media (max-width: 700px) {
-  .hero-inner { flex-direction: column; }
-  .hero-right { flex-direction: row; flex-wrap: wrap; }
-}
-
 /* ── Skills section ── */
 .skills-group { margin-bottom: 1.2rem; }
 .skills-group-name {
@@ -86,9 +70,9 @@
   align-items: baseline;
 }
 .rec-row:last-child { border-bottom: none; }
-.rec-date { font-size: 0.75rem; color: #8AA4C0; min-width: 68px; }
-.rec-title { font-size: 0.88rem; font-weight: 500; color: #1A3A5C; margin-bottom: 2px; }
-.rec-org { font-size: 0.75rem; color: #4A6A88; }
+.rec-date { font-size: 0.75rem; color: var(--text-muted); min-width: 68px; }
+.rec-title { font-size: 0.88rem; font-weight: 500; color: var(--text-heading); margin-bottom: 2px; }
+.rec-org { font-size: 0.75rem; color: var(--text-muted); }
 
 /* ── Quarto listing overrides ── */
 .quarto-listing-container { margin-top: 1.5rem; max-width: 1215px; margin-left: auto; margin-right: auto; padding: 0 1.5rem; }
@@ -150,17 +134,17 @@
 }
 .wlc-bar { width: 5px; flex-shrink: 0; }
 .wlc-body { padding: 1rem 1.1rem; flex: 1; }
-.wlc-org { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #8AA4C0; margin-bottom: 0.25rem; }
+.wlc-org { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); margin-bottom: 0.25rem; }
 .wlc-title { font-size: 0.92rem; font-weight: 600; color: #1A3A5C; margin-bottom: 0.35rem; line-height: 1.35; }
 .wlc-desc { font-size: 0.8rem; color: #4A6A88; line-height: 1.55; margin-bottom: 0.5rem; }
 .wlc-link { font-size: 0.75rem; color: #2E7DBF; font-weight: 500; }
 
 html[data-theme="dark"] .work-link-card {
-  background: rgba(255,255,255,0.04);
+  background: var(--bg-card);
   border-color: rgba(180,210,255,0.1);
 }
 html[data-theme="dark"] .wlc-title { color: var(--text-heading); }
-html[data-theme="dark"] .wlc-desc { color: var(--text-body); }
+html[data-theme="dark"] .wlc-desc { color: var(--text-muted); }
 html[data-theme="dark"] .wlc-org { color: var(--text-faint); }
 html[data-theme="dark"] .wlc-link { color: var(--accent); }
 
@@ -171,3 +155,82 @@ html[data-theme="dark"] .wlc-link { color: var(--accent); }
    That's what was overriding several earlier fixes without it being
    obvious why. All consolidated into custom.scss as the single source
    of truth — removed here rather than reconciled. */
+
+/* Shared navigation and readable page metadata */
+.skip-link {
+  position: fixed;
+  z-index: 10000;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 0.25rem;
+  background: var(--bg-card);
+  color: var(--text-heading);
+  transform: translateY(calc(-100% - 1rem));
+}
+
+.skip-link:focus { transform: none; }
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent-deep);
+  outline-offset: 3px;
+}
+
+.nav-footer a:focus-visible { outline-color: currentColor; }
+.navbar .navbar-toggler {
+  color: var(--text-heading);
+  border-color: var(--text-muted);
+}
+
+.navbar .navbar-toggler-icon {
+  background-image:
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor);
+  background-position: center 25%, center 50%, center 75%;
+  background-size: 75% 2px;
+  background-repeat: no-repeat;
+}
+
+#featured-projects, article[id] { scroll-margin-top: 5rem; }
+.featured-projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.featured-projects-grid .card-title a { color: inherit; text-decoration: underline; text-underline-offset: 0.14em; }
+.featured-projects-grid .card-tag { margin-top: 0; }
+.section-action { margin: 1rem 0 0; }
+.page-intro, .role-dates, .card-text-small .listing-date { color: var(--text-muted); }
+.role-dates { font-size: 0.875rem; margin: 0.25rem 0 0.75rem; }
+.role-group-title { margin: 1.5rem 0 0; }
+.acad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#quarto-content :where(.table-responsive, .quarto-figure) { max-width: 100%; }
+
+@media (max-width: 730px) {
+  .featured-projects-grid, .acad-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Quarto's heading-specific rules otherwise override metadata colors. */
+#quarto-document-content .page-hero .eyebrow { color: var(--accent); }
+html[data-theme="dark"] #TOC { background: var(--bg); }
+
+html[data-theme="dark"] #TOC .nav-link.active {
+  color: var(--accent) !important;
+  border-left-color: var(--accent);
+}
+
+html[data-theme="dark"] #quarto-document-content .table :is(th, td) {
+  color: var(--text);
+  background-color: var(--bg);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] #quarto-document-content :not(pre) > code {
+  color: var(--text-heading);
+  background-color: var(--bg-accent);
+}

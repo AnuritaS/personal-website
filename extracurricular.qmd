@@ -1,5 +1,6 @@
 ---
-title: ""
+pagetitle: "Off the Clock"
+title-block-style: none
 page-layout: full
 toc: false
 ---
@@ -100,7 +101,9 @@ toc: false
   <div class="offclock-content">
 
     <div class="offclock-eyebrow">🌿 Off the clock</div>
-    <div class="offclock-title">Strategy, systems thinking, and showing up for people</div>
+    <header class="quarto-title-block">
+      <h1 class="offclock-title">Off the Clock</h1>
+    </header>
     <p class="offclock-lede">
       Turns out the games I love, the volunteering I do, and the policy work I do aren't so different.
     </p>
@@ -109,7 +112,7 @@ toc: false
          VOLUNTEER WORK
     ═══════════════════════════════════════════════ -->
     <div class="offclock-panel">
-      <h3>Volunteer work</h3>
+      <h2>Volunteer work</h2>
       <div class="quote-block" style="margin-bottom:1.2rem;max-width:520px;">
         "What you do makes a difference, and you have to decide what kind of difference you want to make." — Jane Goodall
       </div>
@@ -153,7 +156,7 @@ toc: false
          OTHER ACTIVITIES
     ═══════════════════════════════════════════════ -->
     <div class="offclock-panel">
-      <h3>Other activities</h3>
+      <h2>Other activities</h2>
       <div class="offclock-grid">
         <div class="offclock-card has-photo">
           <img class="oc-photo" src="assets/extracurricular/surfing.jpg" alt="Wading into the ocean with a surfboard">

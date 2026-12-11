@@ -2,6 +2,7 @@
 title: "Writing Samples — Policy Memos, Research & Essays"
 description: "Policy memos, comparative research, and an academic essay written across coursework and nonprofit board work — ESG disclosure, wildlife collision prevention, climate finance and sovereign debt, AI labour ethics, and a nonprofit grant proposal."
 image: "../assets/writing-samples/esg-memo-thumb.jpg"
+image-alt: "First page of the ESG standards memo"
 toc: false
 ---
 

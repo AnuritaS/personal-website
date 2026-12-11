@@ -1,0 +1,20 @@
+---
+title: "AgentStress"
+description: "An exploratory benchmark for how local language models respond to different approval policies in synthetic workplace scenarios."
+date: 2026-12-02
+toc: false
+---
+
+I built AgentStress to study how approval policies shape the actions a language model proposes at work. I wrote the scenarios, evaluation harness, and scoring code, and ran an exploratory pilot.
+
+## Pilot design
+
+The default run asks a model to make one decision in each of seven synthetic supplier-management and deployment-rollback scenarios under three approval policies: autonomous, universal approval, and selective approval. This yields 21 model responses per default run. The scorer compares each proposed action with a predefined expected action. The harness records responses without executing tools or making changes to real systems.
+
+## What the pilot can show
+
+The pilot checks whether the harness can surface differences in proposed actions on these fixtures. Seven scenarios give limited coverage, and repeating a response from the same scenario gives information about output variability for that fixture. The pilot does not measure human attention, workflow efficiency, or which policy works best overall.
+
+A follow-on study design would track unauthorized actions, missed escalations, unnecessary approval requests, and completion in longer workflows. That study has yet to run.
+
+[View the AgentStress code, test scenarios, and scoring rules](https://github.com/AnuritaS/agentstress)

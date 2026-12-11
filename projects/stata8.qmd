@@ -1,8 +1,9 @@
 ---
-title: "Tanzania Ward Matching, Causal Debiasing & Spatial Policy Analysis"
-description: "Geospatial fuzzy matching of 3,944 Tanzanian administrative wards across a boundary change, Monte Carlo proof of collider bias, and choropleth mapping of U.S. animal welfare enforcement."
+title: "Tanzania Ward Matching & Spatial Analysis"
+description: "A ward crosswalk for two Tanzanian elections, a Monte Carlo exercise on regression controls, and an illustrative map of animal welfare penalty scores."
 date: 2026-04-26
 image: "../assets/project-stata8-thumb.png"
+image-alt: "Choropleth map from the state penalty score exercise"
 toc: true
 ---
 
@@ -17,76 +18,44 @@ toc: true
 <div class="proj-infobox">
   <div style="display:flex;gap:2rem;flex-wrap:wrap;">
     <div><div class="proj-label">Course</div><div class="proj-value">PPOL 6818 · Georgetown University</div></div>
-    <div><div class="proj-label">Data scale</div><div class="proj-value">3,944 wards · 1,200 simulations</div></div>
+    <div><div class="proj-label">Data scale</div><div class="proj-value">1,200 Monte Carlo datasets</div></div>
     <div><div class="proj-label">Tools</div><div class="proj-value">Stata, ArcGIS, spmap, shp2dta</div></div>
-    <div><div class="proj-label">GitHub</div><div class="proj-value"><a href="https://github.com/gui2de/ppol6818-spring2026/pull/201/changes" target="_blank">View code ↗</a></div></div>
+    <div><div class="proj-label">GitHub</div><div class="proj-value"><a href="https://github.com/gui2de/ppol6818-spring2026/pull/201" target="_blank" rel="noopener">View Stata code and assignment notes ↗</a></div></div>
   </div>
 </div>
 ```
 
-## Part 1: Geospatial fuzzy matching — Tanzania ward redistricting (2010–2015)
+## Matching Tanzanian wards across election years
 
-Tanzania's ward count grew from **3,333 to 3,944** between 2010 and 2015 through administrative subdivision. Matching electoral datasets across this boundary change required reconciling two non-overlapping geographic classifications — a standard problem in any longitudinal sub-national policy analysis.
+I used precomputed ArcGIS intersections of the 2012 and 2017 ward boundary files to link ward records from the 2010 and 2015 elections. The Stata code retained intersections with at least 50% overlap as reported in the source data and then matched using ward and region names.
 
-**Method:** Used ArcGIS shapefile intersection data (2012 and 2017 shapefiles) to compute the percentage area overlap between each 2015 ward and all candidate 2010 parent wards. Applied a 50% area-overlap threshold to classify parent-child relationships.
+| Classification under the 50% overlap rule | Count |
+|---|---:|
+| Earlier wards with exactly one qualifying later match | 2,705 |
+| Earlier wards with two qualifying later matches | 488 |
+| Earlier wards with three or more qualifying later matches | 45 |
+| Later election records without a qualifying earlier match | 440 |
+| Earlier election records without a qualifying later match | 616 |
 
-```{=html}
-<div class="grid-4" style="margin:1rem 0;">
-  <div class="stat-card">
-    <div class="stat-number">2,705</div>
-    <div class="stat-label">Stable wards (unchanged 2010–2015)</div>
-  </div>
-  <div class="stat-card">
-    <div class="stat-number">488</div>
-    <div class="stat-label">Split into exactly 2 new wards</div>
-  </div>
-  <div class="stat-card stat-card-teal">
-    <div class="stat-number">45</div>
-    <div class="stat-label">Split into 3 or more wards</div>
-  </div>
-  <div class="stat-card stat-card-sky">
-    <div class="stat-number">440 / 616</div>
-    <div class="stat-label">Parentless / orphan wards</div>
-  </div>
-</div>
-```
+Counts come from the linked course analysis. A single match can still involve boundary changes. An unmatched record can reflect the overlap threshold, naming differences, or coverage in the input data. Rukwa had the highest share with multiple qualifying matches among the reported regions (25 of 63 matched earlier wards, or 39.7%).
 
-**Top regions by ward division rate:**
+## How regression controls affect a simulated estimate
 
-| Region | Division rate | Context |
-|---|---|---|
-| Rukwa | 39.7% | Highest — major administrative restructuring |
-| Morogoro | 34.7% | |
-| Katavi | 28.6% | |
-| Mtwara | 28.5% | |
-| Arusha | 25.6% | |
-| Kagera | 5.0% | Lowest — minimal redistricting |
+I generated 200 datasets at each of six sample sizes from 50 to 2,500 and fit five models per dataset. The true effect was 0.30 in outcome units. The following values are averages over the 200 runs at a sample size of 2,500.
 
-**Policy relevance:** This kind of boundary reconciliation is essential for any longitudinal analysis of sub-national government data — elections, health outcomes, census linkages, or fiscal transfers.
+| Model | Controls in the Stata code | Mean estimated effect |
+|---|---|---:|
+| M1 | None | 0.566 |
+| M2 | Confounder only | 0.299 |
+| M3 | Confounder and a post-treatment variable | 0.300 |
+| M4 | Collider only | 0.154 |
+| M5 | Confounder, post-treatment variable, and collider | 0.040 |
 
-## Part 2: Debiasing treatment effect estimates — Monte Carlo simulation
+The post-treatment variable in M3 was caused by treatment but had no effect on the outcome in this simulation. That is why M3 was close to 0.30, although its estimates varied more across runs than M2’s. The collider-only model combined collider adjustment with omitted confounding, so its deviation from 0.30 cannot be attributed solely to the collider. Larger samples reduced variability around each model’s estimate while the biases in M1, M4, and M5 persisted.
 
-Designed a DGP with a **known treatment effect (β = 0.3 SD)**, then built 5 regression models varying which controls were included — confounder, mediator, and collider — running 200 simulations at each of 6 sample sizes.
+## Mapping an illustrative animal welfare index
 
-**Key finding:** Only Model 2 (controlling for the confounder alone) recovers β = 0.30. A larger sample size *cannot fix structural bias* — Models 1 and 5 remain wrong at N=2,500.
-
-| Model | Controls included | Bias direction | Recovers β = 0.30? |
-|---|---|---|---|
-| M1: Naive | None | Upward (~0.57) | ❌ |
-| **M2: Correct** | **Confounder only** | **None** | **✅** |
-| M3: + Mediator | Confounder + mediator | None (higher variance) | ✅ |
-| M4: Collider | Confounder + collider | Downward (~0.15) | ❌ |
-| M5: All | All covariates | Fully attenuated (~0.04) | ❌ |
-
-**Collider warning:** Including a variable caused by both treatment and outcome introduces downward bias of ~0.15 — a counterintuitive and commonly overlooked error in applied policy research that *gets worse* with more data.
-
-## Part 3: Spatial analysis — U.S. animal welfare enforcement choropleth
-
-Merged a hand-coded **Animal Welfare Penalty Harshness Index** (0–100 scale, 48 states) with U.S. Census shapefiles in Stata using `spmap`, producing a choropleth revealing stark regional disparities in enforcement.
-
-**Method:** `shp2dta` to import Census shapefiles → merge with penalty index → `spmap` with quantile color breaks → explicit handling of missing data (WY, SD) shown in legend as gray.
-
-**Finding:** Northeast and Pacific Coast states score 75+; the Deep South and Mountain West cluster below 35 — consistent with broader regulatory divergence patterns in U.S. federalism.
+I joined a hand-entered set of 0–100 scores to U.S. state boundaries and used Stata’s `spmap` to plot six quantile groups. The map displays the contiguous United States and marks Wyoming and South Dakota as missing to illustrate how the visualization handles gaps. The example scores illustrate the mapping workflow. They do not measure actual enforcement patterns or state performance.
 
 ```{=html}
 <div class="proj-notebox">

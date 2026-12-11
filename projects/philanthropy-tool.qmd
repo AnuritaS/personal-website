@@ -1,75 +1,25 @@
 ---
-title: "Philanthropy Effectiveness Evaluation Tool"
-description: "Two grantmaking dashboards: the original Tides and Kresge case study and a follow-up tool that analyzes grant portfolios uploaded as CSV files."
+title: "Philanthropy Portfolio Dashboard"
+description: "An interactive dashboard for exploring grant portfolios, with a simulated demo dataset and a CSV import workflow."
 date: 2026-05-15
 image: "../assets/project-philanthropy-thumb.png"
+image-alt: "Screenshot of the grantmaking dashboard"
 toc: true
 ---
 
-```{=html}
-<div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.5rem;">
-  <span class="pill pill-blue">Foundation strategy</span>
-  <span class="pill pill-sky">Impact evaluation</span>
-  <span class="pill pill-teal">Data visualization</span>
-  <span class="pill pill-slate">Stata · simulation</span>
-</div>
-```
+I built the original dashboard after a Georgetown McCourt course project comparing Tides and The Kresge Foundation. I then expanded the tool to accept grant portfolios from any funder. My work covered the dashboard design, grant data schema, import workflow, and portfolio comparisons.
 
-## Part 1 — Original Philanthropy Effectiveness Tool
+## Original course prototype
 
-```{=html}
-<div class="proj-infobox">
-  <div style="display:flex;gap:2rem;flex-wrap:wrap;">
-    <div><div class="proj-label">Course origin</div><div class="proj-value">Philanthropy class, Georgetown McCourt</div></div>
-    <div><div class="proj-label">Dataset</div><div class="proj-value">1,200 simulated grants</div></div>
-    <div><div class="proj-label">Built in</div><div class="proj-value">One day, Stata + Claude AI</div></div>
-    <div><div class="proj-label">GitHub</div><div class="proj-value"><a href="https://github.com/AnuritaS/philanthropy-tool" target="_blank">View code ↗</a></div></div>
-  </div>
-</div>
-```
+I created a Stata simulation for a prototype with 1,200 synthetic grant records. The dashboard illustrates how sector allocation, geography, and grant-size concentration can be explored. The original strategy ratings were illustrative. The simulated records and ratings should not be interpreted as findings about Tides or Kresge.
 
-### Where it started
+[View the original prototype and simulation code](https://github.com/AnuritaS/philanthropy-tool)
 
-Earlier this semester, I completed a comparative case study of Tides and The Kresge Foundation for my philanthropy class — analyzing how two of the most influential social- and environmental-justice funders in the U.S. deploy capital differently, and why it matters.
+## CSV dashboard
 
-That research raised an obvious next question: what if this analysis could be interactive? What if a program officer, a researcher, or a curious student could explore the underlying data themselves, instead of reading it secondhand in a paper?
+The expanded tool starts with simulated data and accepts a grant CSV with a funder, award year, and amount. It suggests how to map column names, lets users correct the mapping, and validates the file before loading it. The dashboard compares grantmaking patterns across funders. Optional fields support views of grant structure, reported impact scores, and the share of grants awarded to BIPOC-led organizations.
 
-So I built it.
+The impact views describe patterns in the loaded data. Differences between groups can reflect which grants report outcomes and how scores were assigned. The dashboard’s OECD DAC-inspired scores use portfolio indicators as proxies. A formal evaluation of impact would require additional evidence and a study design appropriate to the question.
 
-### What the dashboard does
-
-A full foundation-strategy dashboard, designed and coded in a day, combining the grant research from the case study with data visualization:
-
-- Analyzes sector allocation across NTEE codes (Candid's nonprofit classification system)
-- Maps geographic focus and measures grant-size concentration
-- Scores impact across the OECD DAC's six evaluation criteria
-- Produces a grant strategy scorecard benchmarked against industry standards
-- Tracks an equity lens — BIPOC-led organization prioritization — and its correlation with measurable outcomes
-- Surfaces actionable recommendations for each foundation based on the above
-
-### On the data
-
-The dashboard runs on 1,200 simulated grants. The real underlying data lives in the academic case study itself; this build exists to show what a tool like this looks like in practice, not to republish the original research dataset. A companion Stata file documents exactly how the simulated dataset was constructed, so the methodology behind every chart is transparent and reproducible from scratch.
-
-### Why this, why now
-
-This sits exactly at the intersection I want to keep working in: policy research, program design, and the philanthropic sector — building tools that make evaluation legible to the people who actually have to act on it.
-
-If you work in foundation strategy or impact evaluation, I'd welcome a conversation — including feedback on how to improve the dashboard.
-
-<div style="margin-top:1.5rem;">
-  <a href="https://github.com/AnuritaS/philanthropy-tool" target="_blank" rel="noopener" class="card-link">View the original repository →</a>
-</div>
-
-## Part 2 — Philanthropy AI Tool
-
-I expanded the dashboard so it can analyze grant portfolios from any funder. Start with the simulated dataset or upload a CSV of your own grants. The tool suggests how to map your column names, lets you review and correct the mapping, and validates the data before loading it.
-
-Compare funders by sector allocation, geographic focus, grant size, and grant type. When the data includes outcome or equity fields, the dashboard also shows patterns in reported impact and the share of grants going to BIPOC-led organizations.
-
-```{=html}
-<div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem;">
-  <a href="https://anuritas.github.io/philanthropy-ai-tool/" target="_blank" rel="noopener" class="card-link">Open the dashboard ↗</a>
-  <a href="https://github.com/AnuritaS/philanthropy-ai-tool" target="_blank" rel="noopener" class="card-link">View the source code ↗</a>
-</div>
-```
+- [Open the interactive dashboard](https://anuritas.github.io/philanthropy-ai-tool/)
+- [View the source code and scoring documentation](https://github.com/AnuritaS/philanthropy-ai-tool)

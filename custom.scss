@@ -19,7 +19,7 @@ $blue-800: #0F2540;   // near-black text
 // Supporting pastels
 $teal-100: #D6F5F2;
 $teal-300: #6ECDC5;
-$teal-600: #1A8A82;
+$teal-600: #126B64;
 
 $sky-100:  #DCEFFD;
 $sky-200:  #C0E0FA;
@@ -55,9 +55,9 @@ $navbar-fg:      $blue-700;
   --text:        #{$ink};
   --text-heading:#{$blue-700};
   --text-muted:  #{$slate-600};
-  --text-faint:  #{$slate-400};
+  --text-faint:  #{$slate-600};
   --border:      #{$slate-200};
-  --accent:      #{$blue-500};
+  --accent:      #{$blue-600};
   --accent-deep: #{$blue-600};
   --navbar-bg:   #{$white};
   --footer-bg:   #{$blue-700};
@@ -72,15 +72,17 @@ html[data-theme="dark"] {
   --text:        #DCE7F2;
   --text-heading:#EAF1FA;
   --text-muted:  #9FB4C8;
-  --text-faint:  #6E8298;
+  --text-faint:  #9FB4C8;
   --border:      #2C3F54;
   --accent:      #6FB0E8;
   --accent-deep: #8BC2F2;
   --navbar-bg:   #182636;
   --footer-bg:   #0D1722;
   --footer-fg:   #8AA4C0;
+  --bs-body-bg: var(--bg);
+  --bs-body-color: var(--text);
 
-  body { background: var(--bg); color: var(--text); }
+  body, #quarto-content { background: var(--bg); color: var(--text); }
   h1, h2, h3, h4 { color: var(--text-heading); }
   a { color: var(--accent); &:hover { color: var(--accent-deep); } }
 
@@ -88,11 +90,11 @@ html[data-theme="dark"] {
   .navbar .navbar-brand { color: var(--text-heading) !important; }
   .navbar .nav-link { color: var(--text-muted) !important; }
   .navbar .nav-link:hover, .navbar .nav-link.active { color: var(--accent) !important; background: var(--bg-accent); }
-  .navbar .nav-item:last-child .nav-link { background: var(--accent-deep); color: #0D1722 !important; }
+  .navbar .navbar-nav.ms-auto .nav-link { background: var(--accent-deep); color: #0D1722 !important; }
 
   .nav-footer { background: var(--footer-bg) !important; color: var(--footer-fg); }
 
-  .hero-section, .page-hero { background: var(--bg-card); border-bottom-color: var(--border); }
+  .page-hero { background: var(--bg-card); border-bottom-color: var(--border); }
   .hero-avatar { background: var(--bg-accent); border-color: var(--accent); color: var(--accent); }
 
   .stat-card { background: var(--bg-accent); .stat-number { color: var(--text-heading); } .stat-label { color: var(--accent); } }
@@ -111,7 +113,7 @@ html[data-theme="dark"] {
   .timeline-item { .tl-role { color: var(--text-heading); } .tl-org { color: var(--accent); } .tl-years { color: var(--text-faint); } .tl-desc { color: var(--text-muted); } }
   .tl-line { background: var(--border); }
 
-  .trophy-card { background: var(--bg-accent); border-color: var(--border); .trophy-name { color: var(--text-heading); } .trophy-org { color: var(--accent); } }
+  .trophy-card { background: var(--bg-accent); border-color: var(--border); .trophy-name { color: var(--text-heading); } }
 
   .affil-bar { background: var(--bg-tint); border-top-color: var(--border); }
   .tinted-band { background: var(--bg-tint) !important; }
@@ -138,7 +140,7 @@ html[data-theme="dark"] {
   .game-desc { color: var(--text-muted); }
   .plat-chip { background: var(--bg-tint); color: var(--text-muted); }
 
-  .section-divider { color: var(--text-faint); &::after { background: var(--border); } }
+  .section-divider::after { background: var(--border); }
   .skills-group-name, .eyebrow { color: var(--text-muted); }
 
   .theme-toggle { background: var(--bg-card); border-color: var(--border); color: var(--text-heading); }
@@ -296,7 +298,7 @@ a {
   }
 
   // Hire me CTA button
-  .nav-item:last-child .nav-link {
+  .navbar-nav.ms-auto .nav-link {
     background: $blue-700;
     color: $white !important;
     font-weight: 500;
@@ -339,7 +341,7 @@ a {
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: $blue-500;
+  color: var(--accent);
   margin-bottom: 0.5rem;
 }
 
@@ -460,7 +462,7 @@ html[data-theme="dark"] {
     font-weight: 600;
     letter-spacing: 0.07em;
     text-transform: uppercase;
-    color: $blue-500;
+    color: var(--accent);
     margin-bottom: 0.4rem;
   }
 
@@ -543,8 +545,8 @@ a:has(.card-text) .card-text {
 
   .trophy-star { font-size: 1.2rem; color: $blue-500; margin-bottom: 0.5rem; }
   .trophy-name { font-size: 0.9rem; font-weight: 500; color: $blue-700; margin-bottom: 0.2rem; line-height: 1.3; }
-  .trophy-org  { font-size: 0.75rem; color: $blue-500; }
-  .trophy-year { font-size: 0.72rem; color: $blue-400; }
+  .trophy-org  { font-size: 0.75rem; color: var(--accent); }
+  .trophy-year { font-size: 0.72rem; color: var(--text-muted); }
 }
 
 // Affiliations bar
@@ -615,197 +617,81 @@ a:has(.card-text) .card-text {
   &:hover { background: $blue-100; text-decoration: none; }
 }
 
-// Hero section — full-bleed image with scroll-zoom (Breedlove style)
-// The photo fills the entire viewport width as a sticky background layer
-// that zooms in as the user scrolls. Text content overlays on top.
-.hero-pin-wrap {
-  position: relative;
-  // 200svh = 100svh pinned viewport + 100svh of scroll room for the
-  // crossfade. Once scrolled through, the section unpins naturally
-  // and the rest of the page continues below as normal.
-  height: 200svh;
-  // Matches every other section's bottom padding (2.5rem) so the gap
-  // into Explore (which has the standard 1.2rem top) comes out to the
-  // same 3.7rem used between every other pair of sections on the site.
-  margin-bottom: 2.5rem;
-}
-
+// Homepage banner
 .hero-section {
-  position: sticky;
-  top: 0;
-  z-index: 0;
-  width: 100%;
-  height: 100svh;
-  overflow: hidden;
-  background: $blue-700;     // fallback when photo is absent
-  padding: 0;                // photo fills edge-to-edge
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: clamp(24rem, 64svh, 40rem);
+  background: $blue-800;
 
-  // ── Background photo layer (gets zoom-scaled by JS) ──
-  .hero-bg-zoom {
+  .hero-photo {
     position: absolute;
     inset: 0;
-    z-index: 0;
-    will-change: transform;
 
     img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top;
-      display: block;
+      object-position: center 10%;
+
+      @media (max-width: 730px) { object-position: center 25%; }
     }
 
-    // Gradient overlay so text stays readable over any photo
-    .hero-bg-overlay {
+    &::after {
+      content: "";
       position: absolute;
       inset: 0;
-      background:
-        linear-gradient(
-          to bottom,
-          rgba(10, 24, 42, 0.45) 0%,
-          rgba(10, 24, 42, 0.65) 60%,
-          rgba(10, 24, 42, 0.82) 100%
-        );
+      background: linear-gradient(0deg, rgba(9, 24, 41, 0.97), rgba(9, 24, 41, 0.56) 65%, rgba(9, 24, 41, 0.15));
     }
-  }
-
-  // ── Stage — both layers stack here, crossfaded by scroll progress ──
-  .hero-stage {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    height: 100%;
   }
 
   .hero-inner {
-    position: absolute;
-    inset: 0;
+    position: relative;
+    display: block;
     width: 100%;
     max-width: 1100px;
     margin: 0 auto;
-    padding: 0 2.5rem;
-    display: grid;
-    grid-template-columns: 1.1fr 0.85fr;
-    gap: 3rem;
-    align-items: center;
-    will-change: opacity, transform;
-    // No CSS transition here on purpose — opacity/transform are set
-    // every animation frame from scroll position in JS, so a transition
-    // would fight those updates and read as stutter/lag rather than a
-    // smooth 1:1 scroll-linked crossfade.
-  }
-
-  // Left text block
-  .hero-text-block {
-    color: #fff;
-
-    .eyebrow {
-      color: rgba(180, 210, 245, 0.85);
-      margin-bottom: 0.75rem;
-    }
+    padding: clamp(1.25rem, 5vw, 3.5rem);
 
     h1 {
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      color: #fff;
-      margin-bottom: 0.5rem;
-      line-height: 1.1;
-    }
-
-    .hero-tagline {
-      font-size: 1.05rem;
-      color: rgba(200, 225, 245, 0.9);
-      margin-bottom: 1rem;
-      font-weight: 400;
-    }
-
-    .hero-bio {
-      font-size: 0.9rem;
-      color: rgba(180, 210, 240, 0.78);
-      line-height: 1.8;
-      max-width: 480px;
-      margin-bottom: 1.6rem;
-    }
-
-    .hero-ctas {
-      display: flex;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-
-      .btn-outline-custom {
-        border-color: rgba(255, 255, 255, 0.4);
-        color: #fff;
-        background: rgba(255, 255, 255, 0.08);
-        backdrop-filter: blur(4px);
-
-        &:hover {
-          background: rgba(255, 255, 255, 0.18);
-          border-color: rgba(255, 255, 255, 0.7);
-        }
-      }
+      margin: 0 0 0.55rem;
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      color: $white;
     }
   }
 
-  // Right stats column — glass cards over the photo
-  .hero-stats-col {
+  .hero-headline {
+    margin-bottom: 0.8rem;
+    color: $blue-100;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-weight: 600;
+  }
+
+  .hero-bio {
+    max-width: 36rem;
+    margin-bottom: 1.25rem;
+    color: $white;
+  }
+
+  .hero-ctas {
     display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.65rem;
 
-    .stat-card {
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+    .btn-outline-custom {
+      color: $white;
+      background: rgba(9, 24, 41, 0.8);
+      border-color: $blue-200;
 
-      .stat-number { color: #fff; }
-      .stat-label  { color: rgba(200, 225, 245, 0.8); }
-
-      &:nth-child(3) {
-        background: rgba(30, 180, 170, 0.18);
-        border-color: rgba(30, 205, 180, 0.3);
-        .stat-number { color: #1ECDB4; }
-        .stat-label  { color: rgba(30, 205, 180, 0.85); }
+      &:first-child, &:hover {
+        color: $blue-800;
+        background: $blue-100;
       }
+
+      &:focus-visible { outline-color: $white; }
     }
   }
-
-  @media (max-width: 768px) {
-    .hero-inner {
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-      padding: 0 1.2rem;
-    }
-    .hero-stats-col {
-      flex-direction: row;
-      flex-wrap: wrap;
-      .stat-card { flex: 1 1 45%; }
-    }
-  }
-
-  // Intro layer: single column, starts fully visible
-  .hero-inner-intro {
-    grid-template-columns: 1fr;
-    max-width: 760px;
-    text-align: left;
-  }
-
-  // Detail layer: starts invisible, fades/rises in over the intro
-  .hero-inner-detail {
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(16px);
-  }
-}
-
-
-// Dark mode: overlay darkens slightly more
-html[data-theme="dark"] .hero-section .hero-bg-overlay {
-  background:
-    linear-gradient(
-      to bottom,
-      rgba(6, 14, 26, 0.55) 0%,
-      rgba(6, 14, 26, 0.72) 60%,
-      rgba(6, 14, 26, 0.88) 100%
-    );
 }
 
 // Page hero (inner pages) — vertical padding only; horizontal edge
@@ -830,37 +716,13 @@ html[data-theme="dark"] .hero-section .hero-bg-overlay {
 .quarto-title-block { margin-bottom: 0.75rem; }
 .quarto-title-block .quarto-title-meta p { margin-bottom: 0; }
 
-// ─── HERO SCROLL CUE (intro state) ───────────────────────────────
-.scroll-cue {
-  margin-top: 2.2rem;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  color: rgba(220, 235, 250, 0.7);
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  animation: scroll-cue-bob 2.2s ease-in-out infinite;
-
-  .scroll-cue-line {
-    width: 1px;
-    height: 28px;
-    background: linear-gradient(to bottom, rgba(220,235,250,0.7), transparent);
-  }
-}
-
-@keyframes scroll-cue-bob {
-  0%, 100% { transform: translateY(0); opacity: 0.7; }
-  50%      { transform: translateY(6px); opacity: 1; }
-}
-
-// Section label divider
+// Section headings
 .section-divider {
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: $slate-400;
+  color: var(--text-muted);
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -927,8 +789,8 @@ html[data-theme="dark"] .hero-section .hero-bg-overlay {
 
   .acad-icon { font-size: 1.2rem; color: $slate-400; margin-bottom: 0.4rem; }
   .acad-deg  { font-size: 0.92rem; font-weight: 500; color: $blue-700; }
-  .acad-inst { font-size: 0.8rem; color: $blue-500; margin-top: 0.15rem; font-style: italic; }
-  .acad-yr   { font-size: 0.74rem; color: $slate-400; margin-top: 0.3rem; }
+  .acad-inst { font-size: 0.8rem; color: var(--accent); margin-top: 0.15rem; font-style: italic; }
+  .acad-yr   { font-size: 0.74rem; color: var(--text-muted); margin-top: 0.3rem; }
 }
 
 .acad-detail {
@@ -978,7 +840,7 @@ html[data-theme="dark"] .hero-section .hero-bg-overlay {
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: $blue-500;
+  color: var(--accent);
   margin-bottom: 0.5rem;
 }
 
@@ -1049,7 +911,7 @@ html[data-theme="dark"] {
   gap: 0.5rem;
 
   .globe-icon { font-size: 3rem; }
-  .globe-note { font-size: 0.8rem; color: $blue-600; font-weight: 500; }
+  .globe-note { font-size: 0.8rem; color: var(--accent); font-weight: 500; }
 }
 
 .quote-block {
@@ -1230,135 +1092,6 @@ html[data-theme="dark"] {
   margin: 0 2px !important;
 }
 
-// ─── IMPACT SECTION — Galaxy constellation ─────────────────────────
-.impact-filter-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-bottom: 1rem;
-}
-
-.impact-filter-tab {
-  font-size: 0.76rem;
-  font-weight: 500;
-  padding: 0.4rem 0.95rem;
-  border-radius: 999px;
-  border: 1px solid $slate-200;
-  background: transparent;
-  color: $slate-600;
-  cursor: pointer;
-  transition: all 0.15s ease;
-
-  &:hover { background: $blue-50; border-color: $blue-200; }
-  &.on { background: $blue-700; color: #fff; border-color: $blue-700; }
-}
-
-html[data-theme="dark"] .impact-filter-tab {
-  border-color: var(--border);
-  color: var(--text-muted);
-
-  &:hover { background: var(--bg-accent); }
-  &.on { background: var(--accent); color: #0D1722; border-color: var(--accent); }
-}
-
-.impact-cluster {
-  transition: opacity 0.35s ease;
-}
-
-.galaxy-impact {
-  position: relative;
-  background: #060F1C;
-  border-radius: 28px;
-  padding: 2.7rem 2rem 2rem;
-  overflow: visible;
-}
-
-.constellation-svg {
-  width: 100%;
-  display: block;
-
-  .star-label {
-    font-family: $font-display;
-    font-size: 13px;
-    font-weight: 600;
-    fill: rgba(200, 225, 245, 0.85);
-    pointer-events: none;
-  }
-
-  .cluster-label {
-    font-family: $font-body;
-    font-size: 8px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    pointer-events: none;
-  }
-
-  .star-dot {
-    transition: r 0.15s ease;
-    cursor: pointer;
-  }
-
-  // Pulsing glow rings on anchor stars
-  .star-pulse {
-    animation: star-pulse-anim 2.8s ease-in-out infinite;
-    pointer-events: none;
-  }
-}
-
-@keyframes star-pulse-anim {
-  0%, 100% { opacity: 0.18; r: auto; }
-  50%       { opacity: 0.38; }
-}
-
-// Floating tooltip that appears on star hover
-.galaxy-tooltip {
-  position: absolute;
-  background: rgba(12, 28, 52, 0.97);
-  border: 1px solid rgba(111, 176, 232, 0.45);
-  border-radius: 14px;
-  padding: 1.1rem 1.4rem;
-  pointer-events: none;
-  white-space: normal;
-  text-align: center;
-  opacity: 0;
-  transform: translateY(4px) scale(0.96);
-  transition: opacity 0.22s ease, transform 0.22s ease;
-  z-index: 10;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.45), 0 0 0 1px rgba(111,176,232,0.12);
-
-  .gtip-stat {
-    display: block;
-    font-family: $font-display;
-    font-size: 1.55rem;
-    color: #6FB0E8;
-    line-height: 1.1;
-    margin-bottom: 0.35rem;
-  }
-
-  .gtip-ctx {
-    font-size: 0.8rem;
-    color: rgba(180, 210, 240, 0.82);
-    display: block;
-    line-height: 1.5;
-  }
-}
-
-.galaxy-hint {
-  text-align: center;
-  font-size: 0.74rem;
-  color: rgba(120, 150, 185, 0.5);
-  margin-top: 0.85rem;
-  font-style: italic;
-  letter-spacing: 0.03em;
-}
-
-// Dark mode: galaxy already has its own dark bg, just make sure
-// the surrounding section doesn't fight it
-html[data-theme="dark"] .galaxy-impact {
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
 // ─── OLD IMPACT STYLES (kept for any other pages that reference them) ──
 .impact-wrap { margin-bottom: 0.5rem; }
 
@@ -1421,7 +1154,6 @@ html[data-theme="dark"] {
 
 // Responsive
 @media (max-width: 768px) {
-  .hero-section { padding: 2rem 1rem; }
   .stat-card .stat-number { font-size: 1.4rem; }
   .tile-grid, .acad-grid, .game-grid { grid-template-columns: 1fr; }
   .travel-hero { grid-template-columns: 1fr; }
@@ -1507,7 +1239,7 @@ html[data-theme="dark"] .offclock-title {
   }
 }
 
-html[data-theme="dark"] .offclock-panel h3 {
+html[data-theme="dark"] .offclock-panel h2 {
   color: #191970; // midnight blue, matching the page title treatment
 }
 
@@ -1526,7 +1258,7 @@ html[data-theme="dark"] .offclock-panel h3 {
 
   .oc-icon { font-size: 1.6rem; }
   .oc-title { font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 1rem; margin: 0.25rem 0 0.1rem; color: #3E5C3A; }
-  .oc-meta { font-family: $font-body; font-size: 0.74rem; color: #8A9A78; margin-bottom: 0.3rem; }
+  .oc-meta { font-family: $font-body; font-size: 0.74rem; color: #526849; margin-bottom: 0.3rem; }
   .oc-desc { font-family: $font-body; font-size: 0.82rem; color: #5B6E52; line-height: 1.55; }
 
   // Photo variant — image fills the top of the card, edge-to-edge,
@@ -1575,7 +1307,7 @@ html[data-theme="dark"] .offclock-panel h3 {
 // ═══════════════════════════════════════════════════════════════
 // ACADEMIC — full-page photo mosaic background (academic.qmd)
 // Tiled grid of college photos behind the whole page, with content
-// sitting in translucent panels on top so text stays legible.
+// sitting in panels with a solid background for text contrast.
 // ═══════════════════════════════════════════════════════════════
 .acad-photo-bg {
   position: fixed;
@@ -1611,7 +1343,7 @@ html[data-theme="dark"] .offclock-panel h3 {
 }
 
 .acad-panel {
-  background: transparent;
+  background: var(--bg-card);
 
   &.page-hero {
     background: rgba(255, 255, 255, 0.85);
@@ -1709,7 +1441,7 @@ html[data-theme="dark"] {
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.03em;
-  color: $blue-500;
+  color: var(--accent);
   text-transform: uppercase;
 }
 .ws-title { font-family: $font-display; font-size: 1rem; color: $blue-700; line-height: 1.3; }

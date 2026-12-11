@@ -1,8 +1,9 @@
 ---
 title: "Sampling Theory, Power Analysis & Cluster RCT Design"
-description: "Monte Carlo simulation across 13,000 regressions to demonstrate sampling noise, superpopulation inference, individual and cluster-level power calculations with ICC and attrition adjustments."
+description: "A Stata exercise on finite-population sampling, Monte Carlo simulation, and power calculations for individual and school-level trials."
 date: 2026-04-12
 image: "../assets/project-stata3-thumb.png"
+image-alt: "Simulation charts for sampling and statistical power"
 toc: true
 ---
 
@@ -17,73 +18,39 @@ toc: true
 <div class="proj-infobox">
   <div style="display:flex;gap:2rem;flex-wrap:wrap;">
     <div><div class="proj-label">Course</div><div class="proj-value">PPOL 6818 · Georgetown University</div></div>
-    <div><div class="proj-label">Total simulations</div><div class="proj-value">13,000 regressions</div></div>
+    <div><div class="proj-label">Sampling exercise</div><div class="proj-value">500 repetitions per sample size</div></div>
     <div><div class="proj-label">Tools</div><div class="proj-value">Stata, simulate, postfile</div></div>
-    <div><div class="proj-label">GitHub</div><div class="proj-value"><a href="https://github.com/gui2de/ppol6818-spring2026/pull/170" target="_blank">View code ↗</a></div></div>
+    <div><div class="proj-label">GitHub</div><div class="proj-value"><a href="https://github.com/gui2de/ppol6818-spring2026/pull/170" target="_blank" rel="noopener">View Stata code and assignment notes ↗</a></div></div>
   </div>
 </div>
 ```
 
-## Part 1: Sampling noise in a fixed population
+## Sampling from a fixed population
 
-Generated a fixed population of **10,000 individuals** with a true Y–X relationship (seed-fixed for reproducibility), then ran 500 regression simulations at four sample sizes to quantify how estimation precision changes as we draw larger subsamples from a bounded population.
+I generated one fixed population of 10,000 observations with a data-generating slope of 1.5. At each of four sample sizes (10, 100, 1,000, and 10,000), the Stata script draws 500 samples without replacement and fits an OLS regression.
 
-**Key finding:** At N=10, beta estimates vary wildly across simulations despite being unbiased on average. At N=10,000 (the full population), all sampling variance disappears entirely — this is the finite-population ceiling.
+The fitted slopes become less variable across draws as the sample grows. At 10,000 observations every draw includes the same records, so the fitted slope is identical across draws. It is the slope of this particular finite population, which can differ from 1.5. The conventional OLS standard error from that regression estimates model-based uncertainty and can still be positive.
 
-| Sample size (N) | Mean β̂ | Avg. SEM | 95% CI width | % significant |
-|---|---|---|---|---|
-| 10 | ≈ true β | High | Very wide | ~30–40% |
-| 100 | ≈ true β | Moderate | Wide | ~70–80% |
-| 1,000 | ≈ true β | Small | Narrow | ~98%+ |
-| **10,000** | **= true β** | **Near zero** | **Minimal** | **100%** |
+## Sampling from a superpopulation
 
-## Part 2: Sampling noise in an infinite superpopulation
+I also regenerated the observations independently in each repetition. The script draws 500 samples at each of 26 sample sizes, for 13,000 regressions in this part of the exercise. With independent draws and the specified linear model, the slope’s standard error falls approximately in proportion to one over the square root of sample size. The corresponding variance falls approximately in proportion to one over the sample size.
 
-Extended the simulation to an infinite superpopulation DGP — generating **fresh data each run** — across **26 sample sizes**: all 20 powers of 2 (4 → 524,288) plus N = 10, 100, 1,000, 10,000, 100,000, and 1,000,000.
+## Planning an individually randomized trial
 
-**Why superpopulation allows N = 1,000,000:** In Part 1 the population is capped at 10,000. The superpopulation DGP draws from an infinite distribution each run — sample size is unbounded.
+I used Stata’s two-sample power calculation with unit outcome standard deviation, an average effect of 0.1 standard deviations, a two-sided 5% test, and a target of 80% power. Under these assumptions, equal allocation requires approximately 3,142 participants. With 15% expected attrition in both groups, that becomes roughly 3,700 recruits. With 30% assigned to treatment and 70% to control, the same calculation requires about 3,740 participants before any attrition adjustment.
 
-**SEM difference:** In the superpopulation, variance shrinks as 1/√N but never hits zero. At the same N, superpopulation SEM is slightly larger than fixed-population SEM, because the fixed population's known finite structure removes a layer of uncertainty.
+Equal allocation is most efficient here because the two arms are assumed to have equal outcome variance and equal cost per participant. The attrition adjustment preserves the expected sample size. Differential dropout can still bias the comparison.
 
-## Part 3: Individual-level power calculations
+## Planning a school-level cluster trial
 
-Designed a DGP where Y ~ N(0,1), treatment effect = **0.1 SD** (uniform 0.0–0.2 SD), 50/50 treatment-control split. Calculated minimum sample sizes for **80% power** under three scenarios:
+Treatment is assigned at the school level. With 15 students per school and an intraclass correlation (ICC) of 0.3, the design effect is 5.2 under equal cluster sizes. Additional students within the same school share some of the same variation, so each extra student contributes less information than an independent observation.
 
-```{=html}
-<div class="grid-3" style="margin:1rem 0;">
-  <div class="stat-card">
-    <div class="stat-number">~3,142</div>
-    <div class="stat-label">Baseline N (80% power, 0.1 SD effect)</div>
-  </div>
-  <div class="stat-card stat-card-teal">
-    <div class="stat-number">~3,697</div>
-    <div class="stat-label">After 15% attrition (+18% larger)</div>
-  </div>
-  <div class="stat-card">
-    <div class="stat-number">~4,190</div>
-    <div class="stat-label">30% treatment arm (unequal split)</div>
-  </div>
-</div>
-```
+| Planning scenario | Effect used for power | Total schools |
+|---|---:|---:|
+| Full adoption | 0.20 outcome standard deviations | 274 |
+| 70% adoption in assigned treatment schools | 0.14 outcome standard deviations | About 560 |
 
-**Attrition:** Losing 15% of participants symmetrically inflates required sample by ~18% — you must recruit enough to *still have sufficient power after dropout*.
-
-**Unequal arms:** Shifting to 30/70 treatment-control requires a larger total N. The smaller arm is the binding constraint on precision. The 50/50 split is always the most efficient design for a fixed total N.
-
-## Part 4: Cluster RCT design — ICC = 0.3
-
-Designed a school-based intervention where treatment is assigned at the **school level** — not student level. Treatment effect = 0.2 SD (uniform 0.15–0.25 SD), ICC/ρ ≈ 0.3.
-
-**Design effect at 15 students/school:** DEFF = 1 + (15–1) × 0.3 = **5.2** — meaning you need roughly 5× as many observations as an individual-level RCT.
-
-**Power plateaus quickly:** With 200 schools fixed, power reaches ~80% around 8–16 students/school. Beyond that, adding students yields near-zero gains due to high ICC.
-
-| Scenario | Schools needed | Total students |
-|---|---|---|
-| Full compliance (100% uptake) | ~100 schools | ~1,500 |
-| **70% adoption (partial compliance)** | **~145 schools** | **~2,175** |
-
-**Partial compliance finding:** When only 70% of assigned schools implement the intervention, the required school count rises by **~45%**. Non-compliance is a design problem, not just a fidelity problem.
+The estimates come from the linked Stata assignment and assume equal allocation, 15 students per school, ICC of 0.3, and 80% power. The second scenario models the effect of assignment as 70% of the full-adoption effect. It assumes no uptake among controls and no effect of assignment except through uptake.
 
 ```{=html}
 <div class="proj-notebox">
