@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="dcterms.date" content="2026-04-26">
-<meta name="description" content="Geospatial fuzzy matching of 3,944 Tanzanian administrative wards across a boundary change, Monte Carlo proof of collider bias, and choropleth mapping of U.S. animal welfare enforcement.">
+<meta name="description" content="A ward crosswalk for two Tanzanian elections, a Monte Carlo exercise on regression controls, and an illustrative map of animal welfare penalty scores.">
 
-<title>Tanzania Ward Matching, Causal Debiasing &amp; Spatial Policy Analysis – Anu</title>
+<title>Tanzania Ward Matching &amp; Spatial Analysis – Anurita Srivastava</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -30,7 +30,6 @@ ul.task-list li input[type="checkbox"] {
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../site_libs/quarto-nav/headroom.min.js"></script>
-<link href="../assets/favicon.ico" rel="icon">
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -41,7 +40,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-bed68aced733183b81561b60a0182d41.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-0cbc46693a06170aa89b3c01272cac3e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -76,12 +75,13 @@ ul.task-list li input[type="checkbox"] {
 
 
 <link rel="stylesheet" href="../styles.css">
-<meta property="og:title" content="Anurita Srivastava — Program Manager">
-<meta property="og:description" content="Evidence-backed policy work across environment &amp; social policy, impact evaluation, and program design.">
-<meta property="og:image" content="https://AnuritaS.github.io/personal-website/assets/project-stata8-thumb.png">
-<meta property="og:site_name" content="Anu">
+<meta property="og:title" content="Tanzania Ward Matching &amp; Spatial Analysis – Anurita Srivastava">
+<meta property="og:description" content="A ward crosswalk for two Tanzanian elections, a Monte Carlo exercise on regression controls, and an illustrative map of animal welfare penalty scores.">
+<meta property="og:image" content="https://anuritas.github.io/personal-website/assets/project-stata8-thumb.png">
+<meta property="og:site_name" content="Anurita Srivastava">
 <meta property="og:image:height" content="1929">
 <meta property="og:image:width" content="3000">
+<meta property="og:image:alt" content="Choropleth map from the state penalty score exercise">
 </head>
 
 <body class="nav-fixed quarto-light">
@@ -92,7 +92,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">Anu</span>
+    <span class="navbar-title">Anurita Srivastava</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -105,16 +105,16 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="../projects/index.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../work.html"> 
 <span class="menu-text">Work Experience</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../academic.html"> 
-<span class="menu-text">Academic</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../projects/index.html"> 
-<span class="menu-text">Projects</span></a>
+<span class="menu-text">Education</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../travel.html"> 
@@ -122,13 +122,13 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../extracurricular.html"> 
-<span class="menu-text">Off the clock</span></a>
+<span class="menu-text">Off the Clock</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
     <a class="nav-link" href="mailto:anurita.pm@gmail.com"> 
-<span class="menu-text">Email me ↗</span></a>
+<span class="menu-text">Email</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -146,9 +146,9 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#part-1-geospatial-fuzzy-matching-tanzania-ward-redistricting-20102015" id="toc-part-1-geospatial-fuzzy-matching-tanzania-ward-redistricting-20102015" class="nav-link active" data-scroll-target="#part-1-geospatial-fuzzy-matching-tanzania-ward-redistricting-20102015">Part 1: Geospatial fuzzy matching — Tanzania ward redistricting (2010–2015)</a></li>
-  <li><a href="#part-2-debiasing-treatment-effect-estimates-monte-carlo-simulation" id="toc-part-2-debiasing-treatment-effect-estimates-monte-carlo-simulation" class="nav-link" data-scroll-target="#part-2-debiasing-treatment-effect-estimates-monte-carlo-simulation">Part 2: Debiasing treatment effect estimates — Monte Carlo simulation</a></li>
-  <li><a href="#part-3-spatial-analysis-u.s.-animal-welfare-enforcement-choropleth" id="toc-part-3-spatial-analysis-u.s.-animal-welfare-enforcement-choropleth" class="nav-link" data-scroll-target="#part-3-spatial-analysis-u.s.-animal-welfare-enforcement-choropleth">Part 3: Spatial analysis — U.S. animal welfare enforcement choropleth</a></li>
+  <li><a href="#matching-tanzanian-wards-across-election-years" id="toc-matching-tanzanian-wards-across-election-years" class="nav-link active" data-scroll-target="#matching-tanzanian-wards-across-election-years">Matching Tanzanian wards across election years</a></li>
+  <li><a href="#how-regression-controls-affect-a-simulated-estimate" id="toc-how-regression-controls-affect-a-simulated-estimate" class="nav-link" data-scroll-target="#how-regression-controls-affect-a-simulated-estimate">How regression controls affect a simulated estimate</a></li>
+  <li><a href="#mapping-an-illustrative-animal-welfare-index" id="toc-mapping-an-illustrative-animal-welfare-index" class="nav-link" data-scroll-target="#mapping-an-illustrative-animal-welfare-index">Mapping an illustrative animal welfare index</a></li>
   </ul>
 </nav>
     </div>
@@ -157,12 +157,12 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Tanzania Ward Matching, Causal Debiasing &amp; Spatial Policy Analysis</h1>
+<h1 class="title">Tanzania Ward Matching &amp; Spatial Analysis</h1>
 </div>
 
 <div>
   <div class="description">
-    Geospatial fuzzy matching of 3,944 Tanzanian administrative wards across a boundary change, Monte Carlo proof of collider bias, and choropleth mapping of U.S. animal welfare enforcement.
+    A ward crosswalk for two Tanzanian elections, a Monte Carlo exercise on regression controls, and an illustrative map of animal welfare penalty scores.
   </div>
 </div>
 
@@ -195,130 +195,90 @@ ul.task-list li input[type="checkbox"] {
 <div class="proj-infobox">
   <div style="display:flex;gap:2rem;flex-wrap:wrap;">
     <div><div class="proj-label">Course</div><div class="proj-value">PPOL 6818 · Georgetown University</div></div>
-    <div><div class="proj-label">Data scale</div><div class="proj-value">3,944 wards · 1,200 simulations</div></div>
+    <div><div class="proj-label">Data scale</div><div class="proj-value">1,200 Monte Carlo datasets</div></div>
     <div><div class="proj-label">Tools</div><div class="proj-value">Stata, ArcGIS, spmap, shp2dta</div></div>
-    <div><div class="proj-label">GitHub</div><div class="proj-value"><a href="https://github.com/gui2de/ppol6818-spring2026/pull/201/changes" target="_blank">View code ↗</a></div></div>
+    <div><div class="proj-label">GitHub</div><div class="proj-value"><a href="https://github.com/gui2de/ppol6818-spring2026/pull/201" target="_blank" rel="noopener">View Stata code and assignment notes ↗</a></div></div>
   </div>
 </div>
-<section id="part-1-geospatial-fuzzy-matching-tanzania-ward-redistricting-20102015" class="level2">
-<h2 class="anchored" data-anchor-id="part-1-geospatial-fuzzy-matching-tanzania-ward-redistricting-20102015">Part 1: Geospatial fuzzy matching — Tanzania ward redistricting (2010–2015)</h2>
-<p>Tanzania’s ward count grew from <strong>3,333 to 3,944</strong> between 2010 and 2015 through administrative subdivision. Matching electoral datasets across this boundary change required reconciling two non-overlapping geographic classifications — a standard problem in any longitudinal sub-national policy analysis.</p>
-<p><strong>Method:</strong> Used ArcGIS shapefile intersection data (2012 and 2017 shapefiles) to compute the percentage area overlap between each 2015 ward and all candidate 2010 parent wards. Applied a 50% area-overlap threshold to classify parent-child relationships.</p>
-<div class="grid-4" style="margin:1rem 0;">
-  <div class="stat-card">
-    <div class="stat-number">2,705</div>
-    <div class="stat-label">Stable wards (unchanged 2010–2015)</div>
-  </div>
-  <div class="stat-card">
-    <div class="stat-number">488</div>
-    <div class="stat-label">Split into exactly 2 new wards</div>
-  </div>
-  <div class="stat-card stat-card-teal">
-    <div class="stat-number">45</div>
-    <div class="stat-label">Split into 3 or more wards</div>
-  </div>
-  <div class="stat-card stat-card-sky">
-    <div class="stat-number">440 / 616</div>
-    <div class="stat-label">Parentless / orphan wards</div>
-  </div>
-</div>
-<p><strong>Top regions by ward division rate:</strong></p>
+<section id="matching-tanzanian-wards-across-election-years" class="level2">
+<h2 class="anchored" data-anchor-id="matching-tanzanian-wards-across-election-years">Matching Tanzanian wards across election years</h2>
+<p>I used precomputed ArcGIS intersections of the 2012 and 2017 ward boundary files to link ward records from the 2010 and 2015 elections. The Stata code retained intersections with at least 50% overlap as reported in the source data and then matched using ward and region names.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Region</th>
-<th>Division rate</th>
-<th>Context</th>
+<th>Classification under the 50% overlap rule</th>
+<th style="text-align: right;">Count</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Rukwa</td>
-<td>39.7%</td>
-<td>Highest — major administrative restructuring</td>
+<td>Earlier wards with exactly one qualifying later match</td>
+<td style="text-align: right;">2,705</td>
 </tr>
 <tr class="even">
-<td>Morogoro</td>
-<td>34.7%</td>
-<td></td>
+<td>Earlier wards with two qualifying later matches</td>
+<td style="text-align: right;">488</td>
 </tr>
 <tr class="odd">
-<td>Katavi</td>
-<td>28.6%</td>
-<td></td>
+<td>Earlier wards with three or more qualifying later matches</td>
+<td style="text-align: right;">45</td>
 </tr>
 <tr class="even">
-<td>Mtwara</td>
-<td>28.5%</td>
-<td></td>
+<td>Later election records without a qualifying earlier match</td>
+<td style="text-align: right;">440</td>
 </tr>
 <tr class="odd">
-<td>Arusha</td>
-<td>25.6%</td>
-<td></td>
-</tr>
-<tr class="even">
-<td>Kagera</td>
-<td>5.0%</td>
-<td>Lowest — minimal redistricting</td>
+<td>Earlier election records without a qualifying later match</td>
+<td style="text-align: right;">616</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Policy relevance:</strong> This kind of boundary reconciliation is essential for any longitudinal analysis of sub-national government data — elections, health outcomes, census linkages, or fiscal transfers.</p>
+<p>Counts come from the linked course analysis. A single match can still involve boundary changes. An unmatched record can reflect the overlap threshold, naming differences, or coverage in the input data. Rukwa had the highest share with multiple qualifying matches among the reported regions (25 of 63 matched earlier wards, or 39.7%).</p>
 </section>
-<section id="part-2-debiasing-treatment-effect-estimates-monte-carlo-simulation" class="level2">
-<h2 class="anchored" data-anchor-id="part-2-debiasing-treatment-effect-estimates-monte-carlo-simulation">Part 2: Debiasing treatment effect estimates — Monte Carlo simulation</h2>
-<p>Designed a DGP with a <strong>known treatment effect (β = 0.3 SD)</strong>, then built 5 regression models varying which controls were included — confounder, mediator, and collider — running 200 simulations at each of 6 sample sizes.</p>
-<p><strong>Key finding:</strong> Only Model 2 (controlling for the confounder alone) recovers β = 0.30. A larger sample size <em>cannot fix structural bias</em> — Models 1 and 5 remain wrong at N=2,500.</p>
+<section id="how-regression-controls-affect-a-simulated-estimate" class="level2">
+<h2 class="anchored" data-anchor-id="how-regression-controls-affect-a-simulated-estimate">How regression controls affect a simulated estimate</h2>
+<p>I generated 200 datasets at each of six sample sizes from 50 to 2,500 and fit five models per dataset. The true effect was 0.30 in outcome units. The following values are averages over the 200 runs at a sample size of 2,500.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
 <th>Model</th>
-<th>Controls included</th>
-<th>Bias direction</th>
-<th>Recovers β = 0.30?</th>
+<th>Controls in the Stata code</th>
+<th style="text-align: right;">Mean estimated effect</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>M1: Naive</td>
+<td>M1</td>
 <td>None</td>
-<td>Upward (~0.57)</td>
-<td>❌</td>
+<td style="text-align: right;">0.566</td>
 </tr>
 <tr class="even">
-<td><strong>M2: Correct</strong></td>
-<td><strong>Confounder only</strong></td>
-<td><strong>None</strong></td>
-<td><strong>✅</strong></td>
+<td>M2</td>
+<td>Confounder only</td>
+<td style="text-align: right;">0.299</td>
 </tr>
 <tr class="odd">
-<td>M3: + Mediator</td>
-<td>Confounder + mediator</td>
-<td>None (higher variance)</td>
-<td>✅</td>
+<td>M3</td>
+<td>Confounder and a post-treatment variable</td>
+<td style="text-align: right;">0.300</td>
 </tr>
 <tr class="even">
-<td>M4: Collider</td>
-<td>Confounder + collider</td>
-<td>Downward (~0.15)</td>
-<td>❌</td>
+<td>M4</td>
+<td>Collider only</td>
+<td style="text-align: right;">0.154</td>
 </tr>
 <tr class="odd">
-<td>M5: All</td>
-<td>All covariates</td>
-<td>Fully attenuated (~0.04)</td>
-<td>❌</td>
+<td>M5</td>
+<td>Confounder, post-treatment variable, and collider</td>
+<td style="text-align: right;">0.040</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Collider warning:</strong> Including a variable caused by both treatment and outcome introduces downward bias of ~0.15 — a counterintuitive and commonly overlooked error in applied policy research that <em>gets worse</em> with more data.</p>
+<p>The post-treatment variable in M3 was caused by treatment but had no effect on the outcome in this simulation. That is why M3 was close to 0.30, although its estimates varied more across runs than M2’s. The collider-only model combined collider adjustment with omitted confounding, so its deviation from 0.30 cannot be attributed solely to the collider. Larger samples reduced variability around each model’s estimate while the biases in M1, M4, and M5 persisted.</p>
 </section>
-<section id="part-3-spatial-analysis-u.s.-animal-welfare-enforcement-choropleth" class="level2">
-<h2 class="anchored" data-anchor-id="part-3-spatial-analysis-u.s.-animal-welfare-enforcement-choropleth">Part 3: Spatial analysis — U.S. animal welfare enforcement choropleth</h2>
-<p>Merged a hand-coded <strong>Animal Welfare Penalty Harshness Index</strong> (0–100 scale, 48 states) with U.S. Census shapefiles in Stata using <code>spmap</code>, producing a choropleth revealing stark regional disparities in enforcement.</p>
-<p><strong>Method:</strong> <code>shp2dta</code> to import Census shapefiles → merge with penalty index → <code>spmap</code> with quantile color breaks → explicit handling of missing data (WY, SD) shown in legend as gray.</p>
-<p><strong>Finding:</strong> Northeast and Pacific Coast states score 75+; the Deep South and Mountain West cluster below 35 — consistent with broader regulatory divergence patterns in U.S. federalism.</p>
+<section id="mapping-an-illustrative-animal-welfare-index" class="level2">
+<h2 class="anchored" data-anchor-id="mapping-an-illustrative-animal-welfare-index">Mapping an illustrative animal welfare index</h2>
+<p>I joined a hand-entered set of 0–100 scores to U.S. state boundaries and used Stata’s <code>spmap</code> to plot six quantile groups. The map displays the contiguous United States and marks Wyoming and South Dakota as missing to illustrate how the visualization handles gaps. The example scores illustrate the mapping workflow. They do not measure actual enforcement patterns or state performance.</p>
 <div class="proj-notebox">
   <div class="proj-notebox-title">Skills demonstrated</div>
   <div class="pills-row">
@@ -410,7 +370,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/AnuritaS\.github\.io\/personal-website\/");
+        var filterRegex = new RegExp("https:\/\/anuritas\.github\.io\/personal-website\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -741,30 +701,27 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026 Anurita Srivastava · Made with Dribbble and Claude.ai ❤</p>
+<p>© 2026 Anurita Srivastava</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
     </div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
-    <li class="nav-item compact">
+    <li class="nav-item">
     <a class="nav-link" href="https://github.com/AnuritaS">
-      <i class="bi bi-github" role="img">
-</i> 
-    </a>
+<p>GitHub</p>
+</a>
   </li>  
-    <li class="nav-item compact">
+    <li class="nav-item">
     <a class="nav-link" href="https://www.linkedin.com/in/anurita-srivastava/">
-      <i class="bi bi-linkedin" role="img">
-</i> 
-    </a>
+<p>LinkedIn</p>
+</a>
   </li>  
-    <li class="nav-item compact">
+    <li class="nav-item">
     <a class="nav-link" href="mailto:anurita.pm@gmail.com">
-      <i class="bi bi-envelope" role="img">
-</i> 
-    </a>
+<p>Email</p>
+</a>
   </li>  
 </ul>
     </div>
@@ -814,114 +771,9 @@ ul.task-list li input[type="checkbox"] {
     applyTheme(initial);
   }
 
-  // ── HERO SCROLL — pinned crossfade (breedlove.xyz-style) ─────
-  // hero-section is pinned via CSS position:sticky for one extra
-  // viewport's worth of scroll (see .hero-pin-wrap height). While
-  // pinned, this fades the intro layer out and the detail layer
-  // (bio/CTAs/stats) in, directly over the photo, plus a slow
-  // background zoom. Once progress hits 1 the section unpins and
-  // the rest of the page scrolls normally.
-  function initScrollZoom() {
-    var heroBg = document.getElementById("hero-bg-zoom");
-    var intro  = document.getElementById("hero-layer-intro");
-    var detail = document.getElementById("hero-layer-detail");
-    if (!heroBg) return;
-
-    var ticking = false;
-
-    function update() {
-      var scrollY  = window.scrollY || window.pageYOffset;
-      var viewportH = window.innerHeight || 1;
-      // progress 0 → 1 across the one extra viewport of scroll room
-      var progress = Math.min(Math.max(scrollY / viewportH, 0), 1);
-
-      var bgScale = 1 + progress * 0.18;
-      heroBg.style.transform = "scale(" + bgScale.toFixed(3) + ")";
-      heroBg.style.transformOrigin = "center center";
-
-      if (intro) {
-        var introOpacity = Math.max(1 - progress * 1.4, 0);
-        intro.style.opacity   = introOpacity.toFixed(3);
-        intro.style.transform = "translateY(" + (-(progress * 24)).toFixed(1) + "px)";
-        intro.style.pointerEvents = introOpacity < 0.05 ? "none" : "auto";
-      }
-
-      if (detail) {
-        detail.style.opacity   = progress.toFixed(3);
-        detail.style.transform = "translateY(" + ((1 - progress) * 16).toFixed(1) + "px)";
-        detail.style.pointerEvents = progress > 0.4 ? "auto" : "none";
-      }
-
-      ticking = false;
-    }
-
-    window.addEventListener("scroll", function () {
-      if (!ticking) { requestAnimationFrame(update); ticking = true; }
-    }, { passive: true });
-    window.addEventListener("resize", function () {
-      if (!ticking) { requestAnimationFrame(update); ticking = true; }
-    }, { passive: true });
-
-    heroBg.style.willChange = "transform";
-    update();
-  }
-
-  // ── GALAXY CONSTELLATION TOOLTIPS ────────────────────────────
-  function initGalaxyTooltips() {
-    var svg = document.querySelector(".constellation-svg");
-    if (!svg) return;
-    var tooltip = document.getElementById("galaxy-tooltip");
-    if (!tooltip) return;
-
-    var stars = svg.querySelectorAll(".star-dot");
-    stars.forEach(function (star) {
-      star.style.cursor = "pointer";
-
-      star.addEventListener("mouseenter", function (e) {
-        var stat = star.getAttribute("data-stat");
-        var ctx  = star.getAttribute("data-ctx");
-        if (!stat) return;
-
-        tooltip.innerHTML =
-          "<strong class='gtip-stat'>" + stat + "</strong>" +
-          "<span class='gtip-ctx'>" + ctx + "</span>";
-
-        // Center the tooltip in the galaxy wrapper
-        var wrap = svg.closest(".galaxy-impact");
-        var wW = wrap.offsetWidth;
-        var wH = wrap.offsetHeight;
-        var tipW = 220;
-        var tipH = 80;
-        var left = (wW - tipW) / 2;
-        var top  = (wH - tipH) / 2;
-
-        tooltip.style.left    = left + "px";
-        tooltip.style.top     = top  + "px";
-        tooltip.style.width   = tipW + "px";
-        tooltip.style.opacity = "1";
-        tooltip.style.transform = "translateY(0) scale(1)";
-
-        // Glow the hovered star
-        star.setAttribute("r", parseFloat(star.getAttribute("r")) * 1.55 + "");
-      });
-
-      star.addEventListener("mouseleave", function () {
-        tooltip.style.opacity = "0";
-        tooltip.style.transform = "translateY(4px)";
-        // Reset radius (stored in data attribute)
-        var origR = star.getAttribute("data-orig-r");
-        if (origR) { star.setAttribute("r", origR); }
-      });
-
-      // Store original radius once
-      star.setAttribute("data-orig-r", star.getAttribute("r"));
-    });
-  }
-
   // ── CUSTOM CAT CURSOR (cat face only — no paw swap) ──────────
   function initCatCursor() {
-    var isTouch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-    if (isTouch) return;
+    if (!window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
 
     document.documentElement.classList.add("has-custom-cursor");
 
@@ -1016,40 +868,24 @@ ul.task-list li input[type="checkbox"] {
     animateCursor();
   }
 
-  // ── GALAXY IMPACT FILTER TABS ─────────────────────────────────
-  // Clicking a category tab dims every cluster except the one
-  // selected, similar to the tabbed "Impact" stat board pattern.
-  function initGalaxyFilters() {
-    var tabs = document.querySelectorAll(".impact-filter-tab");
-    if (!tabs.length) return;
-    var svg = document.querySelector(".constellation-svg");
-    if (!svg) return;
-
-    tabs.forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        tabs.forEach(function (t) { t.classList.remove("on"); });
-        tab.classList.add("on");
-        var cluster = tab.getAttribute("data-cluster");
-
-        svg.querySelectorAll("[data-cluster]").forEach(function (group) {
-          if (cluster === "all" || group.getAttribute("data-cluster") === cluster) {
-            group.style.opacity = "1";
-            group.style.pointerEvents = "";
-          } else {
-            group.style.opacity = "0.12";
-            group.style.pointerEvents = "none";
-          }
-        });
-      });
-    });
+  function improveNavigation() {
+    var main = document.getElementById("quarto-document-content");
+    if (main) {
+      main.tabIndex = -1;
+      var skip = document.createElement("a");
+      skip.className = "skip-link";
+      skip.href = "#quarto-document-content";
+      skip.textContent = "Skip to content";
+      document.body.prepend(skip);
+    }
+    var toggle = document.querySelector(".navbar-toggler");
+    if (toggle) toggle.removeAttribute("role");
   }
 
   // ── BOOT ────────────────────────────────────────────────────
   function init() {
+    improveNavigation();
     injectToggleButton();
-    initScrollZoom();
-    initGalaxyTooltips();
-    initGalaxyFilters();
     initCatCursor();
   }
 
