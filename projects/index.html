@@ -40,7 +40,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-daadaa294e2bbca1d9280132a7635669.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-32696e9ff3c63bfd5e423623d028c437.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -147,7 +147,7 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">Anurita Srivastava</span>
+    <span class="navbar-title">Anu</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -160,16 +160,16 @@ window.Quarto = {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="../projects/index.html" aria-current="page"> 
-<span class="menu-text">Projects</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="../work.html"> 
 <span class="menu-text">Work Experience</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../academic.html"> 
 <span class="menu-text">Education</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../projects/index.html" aria-current="page"> 
+<span class="menu-text">Projects</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../travel.html"> 
@@ -902,10 +902,94 @@ Apr 12, 2026
     if (toggle) toggle.removeAttribute("role");
   }
 
+  function initImpactConstellation() {
+    var svg = document.querySelector(".constellation-svg");
+    if (!svg) return;
+
+    var tooltip = document.getElementById("galaxy-tooltip");
+    var value = tooltip.querySelector(".gtip-stat");
+    var description = tooltip.querySelector(".gtip-ctx");
+    var stars = svg.querySelectorAll(".star-dot");
+    var filters = document.querySelectorAll(".impact-filter-tab");
+    var clusters = svg.querySelectorAll(".impact-cluster");
+    var activeStar = null;
+
+    function hideDetails() {
+      if (!activeStar) return;
+      activeStar.setAttribute("r", activeStar.dataset.radius);
+      tooltip.classList.remove("is-visible");
+      activeStar = null;
+    }
+
+    function showDetails(star) {
+      if (activeStar === star) return;
+      hideDetails();
+      activeStar = star;
+      star.setAttribute("r", Number(star.dataset.radius) * 1.55);
+      value.textContent = star.dataset.stat;
+      description.textContent = star.dataset.ctx;
+      tooltip.classList.add("is-visible");
+    }
+
+    stars.forEach(function (star) {
+      star.dataset.radius = star.getAttribute("r");
+      star.setAttribute("tabindex", "0");
+      star.setAttribute("role", "button");
+      star.setAttribute("aria-label", star.dataset.stat + ". " + star.dataset.ctx);
+
+      star.addEventListener("pointerenter", function (event) {
+        if (event.pointerType !== "touch") showDetails(star);
+      });
+      star.addEventListener("pointerleave", function (event) {
+        if (event.pointerType !== "touch" && activeStar === star && document.activeElement !== star) {
+          hideDetails();
+        }
+      });
+      star.addEventListener("focus", function () { showDetails(star); });
+      star.addEventListener("blur", function () {
+        if (activeStar === star) hideDetails();
+      });
+      star.addEventListener("click", function () { showDetails(star); });
+      star.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          showDetails(star);
+        }
+      });
+    });
+
+    document.addEventListener("click", function (event) {
+      if (!event.target.closest(".star-dot")) hideDetails();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") hideDetails();
+    });
+
+    filters.forEach(function (filter) {
+      filter.addEventListener("click", function () {
+        hideDetails();
+        filters.forEach(function (button) {
+          var selected = button === filter;
+          button.classList.toggle("on", selected);
+          button.setAttribute("aria-pressed", String(selected));
+        });
+        clusters.forEach(function (cluster) {
+          var visible = filter.dataset.cluster === "all" || filter.dataset.cluster === cluster.dataset.cluster;
+          cluster.classList.toggle("is-muted", !visible);
+          cluster.setAttribute("aria-hidden", String(!visible));
+          cluster.querySelectorAll(".star-dot").forEach(function (star) {
+            star.setAttribute("tabindex", visible ? "0" : "-1");
+          });
+        });
+      });
+    });
+  }
+
   // ── BOOT ────────────────────────────────────────────────────
   function init() {
     improveNavigation();
     injectToggleButton();
+    initImpactConstellation();
     initCatCursor();
   }
 
