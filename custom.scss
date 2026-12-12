@@ -619,32 +619,7 @@ a:has(.card-text) .card-text {
 
 // Homepage banner
 .hero-section {
-  position: relative;
-  display: grid;
-  align-items: end;
-  min-height: clamp(24rem, 64svh, 40rem);
-  background: $blue-800;
-
-  .hero-photo {
-    position: absolute;
-    inset: 0;
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 10%;
-
-      @media (max-width: 730px) { object-position: center 25%; }
-    }
-
-    &::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(0deg, rgba(9, 24, 41, 0.97), rgba(9, 24, 41, 0.56) 65%, rgba(9, 24, 41, 0.15));
-    }
-  }
+  background: linear-gradient(135deg, $blue-800, $blue-700);
 
   .hero-inner {
     position: relative;
@@ -1092,6 +1067,152 @@ html[data-theme="dark"] {
   margin: 0 2px !important;
 }
 
+// ─── IMPACT SECTION — Galaxy constellation ─────────────────────────
+.impact-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.impact-filter-tab {
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid $slate-200;
+  background: transparent;
+  color: $slate-600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover { background: $blue-50; border-color: $blue-200; }
+  &.on { background: $blue-700; color: #fff; border-color: $blue-700; }
+}
+
+html[data-theme="dark"] .impact-filter-tab {
+  border-color: var(--border);
+  color: var(--text-muted);
+
+  &:hover { background: var(--bg-accent); }
+  &.on { background: var(--accent); color: #0D1722; border-color: var(--accent); }
+}
+
+.impact-cluster {
+  transition: opacity 0.35s ease;
+
+  &.is-muted { opacity: 0.12; pointer-events: none; }
+}
+
+.galaxy-impact {
+  position: relative;
+  background: #060F1C;
+  border-radius: 28px;
+  padding: clamp(0.85rem, 4vw, 2.7rem) clamp(0.85rem, 3vw, 2rem);
+  overflow: visible;
+}
+
+.constellation-svg {
+  width: 100%;
+  display: block;
+
+  .star-label {
+    font-family: $font-display;
+    font-size: 13px;
+    font-weight: 600;
+    fill: rgba(200, 225, 245, 0.85);
+    pointer-events: none;
+  }
+
+  .cluster-label {
+    font-family: $font-body;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+
+  .star-dot {
+    transition: r 0.15s ease;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 4px;
+    }
+
+    @media (pointer: coarse) {
+      stroke: transparent;
+      stroke-width: 68;
+    }
+  }
+
+  // Pulsing glow rings on anchor stars
+  .star-pulse {
+    animation: star-pulse-anim 2.8s ease-in-out infinite;
+    pointer-events: none;
+  }
+}
+
+@keyframes star-pulse-anim {
+  0%, 100% { opacity: 0.18; r: auto; }
+  50%       { opacity: 0.38; }
+}
+
+// Floating tooltip that appears on star hover
+.galaxy-tooltip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(15rem, calc(100% - 1.5rem));
+  background: rgba(12, 28, 52, 0.97);
+  border: 1px solid rgba(111, 176, 232, 0.45);
+  border-radius: 14px;
+  padding: 1.1rem 1.4rem;
+  pointer-events: none;
+  white-space: normal;
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, calc(-50% + 4px)) scale(0.96);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  z-index: 10;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.45), 0 0 0 1px rgba(111,176,232,0.12);
+
+  &.is-visible { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+  .gtip-stat {
+    display: block;
+    font-family: $font-display;
+    font-size: 1.55rem;
+    color: #6FB0E8;
+    line-height: 1.1;
+    margin-bottom: 0.35rem;
+  }
+
+  .gtip-ctx {
+    font-size: 0.8rem;
+    color: rgba(180, 210, 240, 0.82);
+    display: block;
+    line-height: 1.5;
+  }
+}
+
+.galaxy-hint {
+  text-align: center;
+  font-size: 0.74rem;
+  color: #9FB4C8;
+  margin-top: 0.85rem;
+  font-style: italic;
+  letter-spacing: 0.03em;
+}
+
+// Dark mode: galaxy already has its own dark bg, just make sure
+// the surrounding section doesn't fight it
+html[data-theme="dark"] .galaxy-impact {
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
 // ─── OLD IMPACT STYLES (kept for any other pages that reference them) ──
 .impact-wrap { margin-bottom: 0.5rem; }
 
@@ -1307,7 +1428,7 @@ html[data-theme="dark"] .offclock-panel h2 {
 // ═══════════════════════════════════════════════════════════════
 // ACADEMIC — full-page photo mosaic background (academic.qmd)
 // Tiled grid of college photos behind the whole page, with content
-// sitting in panels with a solid background for text contrast.
+// sitting in panels over the photo mosaic.
 // ═══════════════════════════════════════════════════════════════
 .acad-photo-bg {
   position: fixed;
@@ -1343,7 +1464,7 @@ html[data-theme="dark"] .offclock-panel h2 {
 }
 
 .acad-panel {
-  background: var(--bg-card);
+  background: transparent;
 
   &.page-hero {
     background: rgba(255, 255, 255, 0.85);

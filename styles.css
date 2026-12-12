@@ -200,11 +200,10 @@ html[data-theme="dark"] .wlc-link { color: var(--accent); }
 .page-intro, .role-dates, .card-text-small .listing-date { color: var(--text-muted); }
 .role-dates { font-size: 0.875rem; margin: 0.25rem 0 0.75rem; }
 .role-group-title { margin: 1.5rem 0 0; }
-.acad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 #quarto-content :where(.table-responsive, .quarto-figure) { max-width: 100%; }
 
 @media (max-width: 730px) {
-  .featured-projects-grid, .acad-grid { grid-template-columns: minmax(0, 1fr); }
+  .featured-projects-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -233,4 +232,10 @@ html[data-theme="dark"] #quarto-document-content .table :is(th, td) {
 html[data-theme="dark"] #quarto-document-content :not(pre) > code {
   color: var(--text-heading);
   background-color: var(--bg-accent);
+}
+
+.acad-page-content .section-divider {
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.3rem;
+  background: var(--bg-card);
 }

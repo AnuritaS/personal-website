@@ -9,17 +9,18 @@ website:
   search: false
 
   navbar:
+    title: "Anu"
     background: "#F0F7FF"
     foreground: "#1A3A5C"
     left:
       - text: "Home"
         href: index.qmd
-      - text: "Projects"
-        href: projects/index.qmd
       - text: "Work Experience"
         href: work.qmd
       - text: "Education"
         href: academic.qmd
+      - text: "Projects"
+        href: projects/index.qmd
       - text: "Travel"
         href: travel.qmd
       - text: "Off the Clock"
@@ -225,10 +226,94 @@ format:
               if (toggle) toggle.removeAttribute("role");
             }
 
+            function initImpactConstellation() {
+              var svg = document.querySelector(".constellation-svg");
+              if (!svg) return;
+
+              var tooltip = document.getElementById("galaxy-tooltip");
+              var value = tooltip.querySelector(".gtip-stat");
+              var description = tooltip.querySelector(".gtip-ctx");
+              var stars = svg.querySelectorAll(".star-dot");
+              var filters = document.querySelectorAll(".impact-filter-tab");
+              var clusters = svg.querySelectorAll(".impact-cluster");
+              var activeStar = null;
+
+              function hideDetails() {
+                if (!activeStar) return;
+                activeStar.setAttribute("r", activeStar.dataset.radius);
+                tooltip.classList.remove("is-visible");
+                activeStar = null;
+              }
+
+              function showDetails(star) {
+                if (activeStar === star) return;
+                hideDetails();
+                activeStar = star;
+                star.setAttribute("r", Number(star.dataset.radius) * 1.55);
+                value.textContent = star.dataset.stat;
+                description.textContent = star.dataset.ctx;
+                tooltip.classList.add("is-visible");
+              }
+
+              stars.forEach(function (star) {
+                star.dataset.radius = star.getAttribute("r");
+                star.setAttribute("tabindex", "0");
+                star.setAttribute("role", "button");
+                star.setAttribute("aria-label", star.dataset.stat + ". " + star.dataset.ctx);
+
+                star.addEventListener("pointerenter", function (event) {
+                  if (event.pointerType !== "touch") showDetails(star);
+                });
+                star.addEventListener("pointerleave", function (event) {
+                  if (event.pointerType !== "touch" && activeStar === star && document.activeElement !== star) {
+                    hideDetails();
+                  }
+                });
+                star.addEventListener("focus", function () { showDetails(star); });
+                star.addEventListener("blur", function () {
+                  if (activeStar === star) hideDetails();
+                });
+                star.addEventListener("click", function () { showDetails(star); });
+                star.addEventListener("keydown", function (event) {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    showDetails(star);
+                  }
+                });
+              });
+
+              document.addEventListener("click", function (event) {
+                if (!event.target.closest(".star-dot")) hideDetails();
+              });
+              document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") hideDetails();
+              });
+
+              filters.forEach(function (filter) {
+                filter.addEventListener("click", function () {
+                  hideDetails();
+                  filters.forEach(function (button) {
+                    var selected = button === filter;
+                    button.classList.toggle("on", selected);
+                    button.setAttribute("aria-pressed", String(selected));
+                  });
+                  clusters.forEach(function (cluster) {
+                    var visible = filter.dataset.cluster === "all" || filter.dataset.cluster === cluster.dataset.cluster;
+                    cluster.classList.toggle("is-muted", !visible);
+                    cluster.setAttribute("aria-hidden", String(!visible));
+                    cluster.querySelectorAll(".star-dot").forEach(function (star) {
+                      star.setAttribute("tabindex", visible ? "0" : "-1");
+                    });
+                  });
+                });
+              });
+            }
+
             // ── BOOT ────────────────────────────────────────────────────
             function init() {
               improveNavigation();
               injectToggleButton();
+              initImpactConstellation();
               initCatCursor();
             }
 
