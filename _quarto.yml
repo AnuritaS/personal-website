@@ -21,8 +21,8 @@ website:
         href: academic.qmd
       - text: "Projects"
         href: projects/index.qmd
-      - text: "Travel"
-        href: travel.qmd
+      - text: "Events"
+        href: events.qmd
       - text: "Off the Clock"
         href: extracurricular.qmd
     right:

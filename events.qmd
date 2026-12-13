@@ -1,5 +1,6 @@
 ---
-pagetitle: "Travel"
+pagetitle: "Events"
+aliases: [travel.html]
 title-block-style: none
 page-layout: full
 toc: false
@@ -8,10 +9,10 @@ toc: false
 ```{=html}
 <header class="quarto-title-block page-hero">
   <div class="content-section-impact" style="padding-top:0;padding-bottom:0;">
-    <p class="eyebrow">Travel</p>
+    <p class="eyebrow">Events</p>
     <h1 style="font-size:2rem;margin-bottom:0.3rem;">Digital Nomad</h1>
     <p class="page-intro" style="font-size:0.95rem;max-width:520px;line-height:1.6;">
-      20+ countries and counting — curiosity is my compass.
+      20+ countries and counting. Curiosity is my compass.
     </p>
   </div>
 </header>
@@ -21,7 +22,7 @@ toc: false
   <div class="travel-hero">
     <div>
       <p style="font-size:0.95rem;color:var(--text);line-height:1.85;">
-        My travels have taught me to never judge a book by its cover, to take risks, and to stay curious. From the policy hubs of Washington D.C. to community health clinics in South Asia and the streets of Berlin, every place has sharpened how I think about evidence, equity, and change.
+        I’ve attended international events, spoken at conferences, and organized 5+ conferences on my own from start to finish.
       </p>
     </div>
 

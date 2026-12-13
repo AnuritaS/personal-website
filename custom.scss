@@ -603,20 +603,6 @@ a:has(.card-text) .card-text {
   &:hover { background: $blue-500; color: $white; text-decoration: none; }
 }
 
-.btn-outline-custom {
-  background: transparent;
-  color: $blue-600;
-  border: 1px solid $blue-300;
-  padding: 0.5rem 1.2rem;
-  border-radius: 24px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  display: inline-block;
-  transition: all 0.2s;
-
-  &:hover { background: $blue-100; text-decoration: none; }
-}
-
 // Homepage banner
 .hero-section {
   background: linear-gradient(135deg, $blue-800, $blue-700);
@@ -645,27 +631,8 @@ a:has(.card-text) .card-text {
 
   .hero-bio {
     max-width: 36rem;
-    margin-bottom: 1.25rem;
+    margin-bottom: 0;
     color: $white;
-  }
-
-  .hero-ctas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.65rem;
-
-    .btn-outline-custom {
-      color: $white;
-      background: rgba(9, 24, 41, 0.8);
-      border-color: $blue-200;
-
-      &:first-child, &:hover {
-        color: $blue-800;
-        background: $blue-100;
-      }
-
-      &:focus-visible { outline-color: $white; }
-    }
   }
 }
 

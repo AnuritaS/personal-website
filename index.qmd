@@ -11,10 +11,6 @@ toc: false
     <h1 id="home-title">Anurita Srivastava</h1>
     <p class="hero-headline">Program Manager · Analytics, Technology &amp; Policy</p>
     <p class="hero-bio">I build analytics tools, lead cross-functional programs, and use research to guide decisions in technology and public policy.</p>
-    <div class="hero-ctas">
-      <a href="#featured-projects" class="btn-outline-custom">Featured projects</a>
-      <a href="work.qmd" class="btn-outline-custom">Work experience</a>
-    </div>
   </div>
 </header>
 
