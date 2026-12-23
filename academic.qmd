@@ -6,25 +6,21 @@ toc: false
 ---
 
 ```{=html}
-<!-- ═══════════════════════════════════════════════
-     ACADEMIC — full-page photo mosaic background.
-     Same idea as assets/travel/, but used as a tiled background
-     layer behind the whole page instead of an inline gallery.
-     Drop photos into assets/academic/ as college-1.jpg ... college-12.jpg.
-═══════════════════════════════════════════════ -->
-<div class="acad-photo-bg" aria-hidden="true">
-  <div class="acad-photo-tile"><img src="assets/academic/college-1.jpg" alt="" onerror="this.parentElement.classList.add('ph-fallback'); this.remove();"></div>
-  <div class="acad-photo-tile"><img src="assets/academic/college-2.jpg" alt="" onerror="this.parentElement.classList.add('ph-fallback'); this.remove();"></div>
-  <div class="acad-photo-tile"><img src="assets/academic/college-3.jpg" alt="" onerror="this.parentElement.classList.add('ph-fallback'); this.remove();"></div>
-  <div class="acad-photo-tile"><img src="assets/academic/college-4.jpg" alt="" onerror="this.parentElement.classList.add('ph-fallback'); this.remove();"></div>
-  <div class="acad-photo-tile"><img src="assets/academic/college-5.jpg" alt="" onerror="this.parentElement.classList.add('ph-fallback'); this.remove();"></div>
-  <div class="acad-photo-tile"><img src="assets/academic/college-6.jpg" alt="" onerror="this.parentElement.classList.add('ph-fallback'); this.remove();"></div>
-  <div class="acad-photo-tile"><img src="assets/academic/college-7.jpg" alt="" onerror="this.parentElement.classList.add('ph-fallback'); this.remove();"></div>
-  <div class="acad-photo-tile"><img src="assets/academic/college-8.jpg" alt="" onerror="this.parentElement.classList.add('ph-fallback'); this.remove();"></div>
-  <div class="acad-photo-tile"><img src="assets/academic/college-9.jpg" alt="" onerror="this.parentElement.classList.add('ph-fallback'); this.remove();"></div>
-  <div class="acad-photo-tile"><img src="assets/academic/college-10.jpg" alt="" onerror="this.parentElement.classList.add('ph-fallback'); this.remove();"></div>
-  <div class="acad-photo-tile"><img src="assets/academic/college-11.jpg" alt="" onerror="this.parentElement.classList.add('ph-fallback'); this.remove();"></div>
-  <div class="acad-photo-tile"><img src="assets/academic/college-12.jpg" alt="" onerror="this.parentElement.classList.add('ph-fallback'); this.remove();"></div>
+<!-- Education background photo mosaic -->
+<div class="acad-photo-bg acad-travel-mosaic" aria-hidden="true">
+  <div class="acad-photo-tile"><img src="assets/travel/travel-1.jpg" alt="" width="2291" height="4032" onerror="this.parentElement.classList.add('ph-fallback'); this.remove();"></div>
+  <div class="acad-photo-tile"><img src="assets/travel/travel-7.jpg" alt="" width="3024" height="3086" onerror="this.parentElement.classList.add('ph-fallback'); this.remove();"></div>
+  <div class="acad-photo-tile"><img src="assets/travel/travel-10.jpg" alt="" width="3024" height="4032" onerror="this.parentElement.classList.add('ph-fallback'); this.remove();"></div>
+  <div class="acad-photo-tile"><img src="assets/travel/travel-3.jpg" alt="" width="2999" height="3999" onerror="this.parentElement.classList.add('ph-fallback'); this.remove();"></div>
+  <div class="acad-photo-tile"><img src="assets/travel/travel-4.jpg" alt="" width="2268" height="4032" onerror="this.parentElement.classList.add('ph-fallback'); this.remove();"></div>
+  <div class="acad-photo-tile"><img src="assets/travel/travel-2.jpg" alt="" width="2880" height="2160" onerror="this.parentElement.classList.add('ph-fallback'); this.remove();"></div>
+  <div class="acad-photo-tile"><img src="assets/travel/travel-5.jpg" alt="" width="2902" height="3286" onerror="this.parentElement.classList.add('ph-fallback'); this.remove();"></div>
+  <div class="acad-photo-tile"><img src="assets/travel/travel-6.jpg" alt="" width="960" height="1200" onerror="this.parentElement.classList.add('ph-fallback'); this.remove();"></div>
+  <div class="acad-photo-tile"><img src="assets/travel/travel-8.jpg" alt="" width="1920" height="1920" onerror="this.parentElement.classList.add('ph-fallback'); this.remove();"></div>
+  <div class="acad-photo-tile"><img src="assets/travel/travel-9.jpg" alt="" width="3012" height="3155" onerror="this.parentElement.classList.add('ph-fallback'); this.remove();"></div>
+  <div class="acad-photo-tile"><img src="assets/travel/travel-12.jpg" alt="" width="3024" height="4032" onerror="this.parentElement.classList.add('ph-fallback'); this.remove();"></div>
+  <div class="acad-photo-tile"><img src="assets/travel/travel-13.jpg" alt="" width="1050" height="1400" onerror="this.parentElement.classList.add('ph-fallback'); this.remove();"></div>
+  <div class="acad-photo-tile"><img src="assets/travel/travel-11.jpg" alt="" width="1243" height="1882" onerror="this.parentElement.classList.add('ph-fallback'); this.remove();"></div>
   <div class="acad-photo-overlay"></div>
 </div>
 

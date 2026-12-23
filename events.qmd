@@ -36,70 +36,43 @@ toc: false
   </div>
 
   <div class="section-divider">Snapshots</div>
-  <div class="travel-gallery">
-    <div class="travel-gallery-row travel-gallery-top">
-      <div class="travel-gallery-column">
-        <a class="travel-photo" href="assets/travel/travel-1.jpg" target="_blank" rel="noopener">
-          <img src="assets/travel/travel-1.jpg" alt="Anurita at the Statue of Liberty" width="2291" height="4032">
-        </a>
-      </div>
-      <div class="travel-gallery-column">
-        <a class="travel-photo" href="assets/travel/travel-7.jpg" target="_blank" rel="noopener">
-          <img src="assets/travel/travel-7.jpg" alt="Anurita sitting with her back to the camera, looking out over a city" width="3024" height="3086">
-        </a>
-        <a class="travel-photo" href="assets/travel/travel-10.jpg" target="_blank" rel="noopener">
-          <img src="assets/travel/travel-10.jpg" alt="Anurita sitting beneath a tree on the beach" width="3024" height="4032">
-        </a>
-      </div>
-      <div class="travel-gallery-column">
-        <a class="travel-photo" href="assets/travel/travel-3.jpg" target="_blank" rel="noopener">
-          <img src="assets/travel/travel-3.jpg" alt="A brick building framed by autumn trees" width="2999" height="3999">
-        </a>
-      </div>
-    </div>
-    <div class="travel-gallery-row travel-gallery-middle">
-      <div class="travel-gallery-column">
-        <a class="travel-photo" href="assets/travel/travel-4.jpg" target="_blank" rel="noopener">
-          <img src="assets/travel/travel-4.jpg" alt="Anurita beside a swan in a park" width="2268" height="4032" loading="lazy">
-        </a>
-        <a class="travel-photo" href="assets/travel/travel-2.jpg" target="_blank" rel="noopener">
-          <img src="assets/travel/travel-2.jpg" alt="Anurita on a terrace surrounded by trees" width="2880" height="2160" loading="lazy">
-        </a>
-      </div>
-      <div class="travel-gallery-column">
-        <a class="travel-photo" href="assets/travel/travel-5.jpg" target="_blank" rel="noopener">
-          <img src="assets/travel/travel-5.jpg" alt="Anurita in front of a domed basilica" width="2902" height="3286" loading="lazy">
-        </a>
-      </div>
-      <div class="travel-gallery-column">
-        <a class="travel-photo" href="assets/travel/travel-6.jpg" target="_blank" rel="noopener">
-          <img src="assets/travel/travel-6.jpg" alt="An evening view of a building" width="960" height="1200" loading="lazy">
-        </a>
-        <a class="travel-photo" href="assets/travel/travel-8.jpg" target="_blank" rel="noopener">
-          <img src="assets/travel/travel-8.jpg" alt="Two views at sunset" width="1920" height="1920" loading="lazy">
-        </a>
-      </div>
-    </div>
-    <div class="travel-gallery-row travel-gallery-bottom">
-      <div class="travel-gallery-column">
-        <a class="travel-photo" href="assets/travel/travel-9.jpg" target="_blank" rel="noopener">
-          <img src="assets/travel/travel-9.jpg" alt="Anurita beside a canal and colorful buildings" width="3012" height="3155" loading="lazy">
-        </a>
-        <a class="travel-photo" href="assets/travel/travel-12.jpg" target="_blank" rel="noopener">
-          <img src="assets/travel/travel-12.jpg" alt="An arena display reading Together We Can End Gun Violence" width="3024" height="4032" loading="lazy">
-        </a>
-      </div>
-      <div class="travel-gallery-column">
-        <a class="travel-photo" href="assets/travel/travel-13.jpg" target="_blank" rel="noopener">
-          <img src="assets/travel/travel-13.jpg" alt="Standing beneath a large geometric wooden installation" width="1050" height="1400" loading="lazy">
-        </a>
-      </div>
-      <div class="travel-gallery-column">
-        <a class="travel-photo" href="assets/travel/travel-11.jpg" target="_blank" rel="noopener">
-          <img src="assets/travel/travel-11.jpg" alt="A silhouette on the beach at sunset" width="1243" height="1882" loading="lazy">
-        </a>
-      </div>
-    </div>
+  <div class="event-photo-grid" aria-label="Snapshots from Anurita’s academic and professional experiences">
+    <a class="event-photo" href="assets/academic/college-1.jpg" target="_blank" rel="noopener" aria-label="Open photo 1 of 12 at full size">
+      <img src="assets/academic/college-1.jpg" alt="Photo 1 from Anurita’s personal collection" width="1200" height="900" loading="lazy">
+    </a>
+    <a class="event-photo" href="assets/academic/college-2.jpg" target="_blank" rel="noopener" aria-label="Open photo 2 of 12 at full size">
+      <img src="assets/academic/college-2.jpg" alt="Photo 2 from Anurita’s personal collection" width="1092" height="1444" loading="lazy">
+    </a>
+    <a class="event-photo" href="assets/academic/college-3.jpg" target="_blank" rel="noopener" aria-label="Open photo 3 of 12 at full size">
+      <img src="assets/academic/college-3.jpg" alt="Photo 3 from Anurita’s personal collection" width="1200" height="898" loading="lazy">
+    </a>
+    <a class="event-photo" href="assets/academic/college-4.jpg" target="_blank" rel="noopener" aria-label="Open photo 4 of 12 at full size">
+      <img src="assets/academic/college-4.jpg" alt="Photo 4 from Anurita’s personal collection" width="4022" height="5027" loading="lazy">
+    </a>
+    <a class="event-photo" href="assets/academic/college-5.jpg" target="_blank" rel="noopener" aria-label="Open photo 5 of 12 at full size">
+      <img src="assets/academic/college-5.jpg" alt="Photo 5 from Anurita’s personal collection" width="1600" height="1200" loading="lazy">
+    </a>
+    <a class="event-photo" href="assets/academic/college-6.jpg" target="_blank" rel="noopener" aria-label="Open photo 6 of 12 at full size">
+      <img src="assets/academic/college-6.jpg" alt="Photo 6 from Anurita’s personal collection" width="3997" height="2257" loading="lazy">
+    </a>
+    <a class="event-photo" href="assets/academic/college-7.jpg" target="_blank" rel="noopener" aria-label="Open photo 7 of 12 at full size">
+      <img src="assets/academic/college-7.jpg" alt="Photo 7 from Anurita’s personal collection" width="3000" height="4000" loading="lazy">
+    </a>
+    <a class="event-photo" href="assets/academic/college-8.jpg" target="_blank" rel="noopener" aria-label="Open photo 8 of 12 at full size">
+      <img src="assets/academic/college-8.jpg" alt="Photo 8 from Anurita’s personal collection" width="960" height="1200" loading="lazy">
+    </a>
+    <a class="event-photo" href="assets/academic/college-9.jpg" target="_blank" rel="noopener" aria-label="Open photo 9 of 12 at full size">
+      <img src="assets/academic/college-9.jpg" alt="Photo 9 from Anurita’s personal collection" width="2952" height="2131" loading="lazy">
+    </a>
+    <a class="event-photo" href="assets/academic/college-10.jpg" target="_blank" rel="noopener" aria-label="Open photo 10 of 12 at full size">
+      <img src="assets/academic/college-10.jpg" alt="Photo 10 from Anurita’s personal collection" width="6048" height="4032" loading="lazy">
+    </a>
+    <a class="event-photo" href="assets/academic/college-11.jpg" target="_blank" rel="noopener" aria-label="Open photo 11 of 12 at full size">
+      <img src="assets/academic/college-11.jpg" alt="Photo 11 from Anurita’s personal collection" width="3024" height="3728" loading="lazy">
+    </a>
+    <a class="event-photo" href="assets/academic/college-12.jpg" target="_blank" rel="noopener" aria-label="Open photo 12 of 12 at full size">
+      <img src="assets/academic/college-12.jpg" alt="Photo 12 from Anurita’s personal collection" width="2102" height="2873" loading="lazy">
+    </a>
   </div>
 
 </div>
