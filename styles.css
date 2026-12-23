@@ -240,9 +240,8 @@ html[data-theme="dark"] #quarto-document-content :not(pre) > code {
   background: var(--bg-card);
 }
 
-/* Balanced expertise rows and consistent project thumbnails */
-.pills-row.expertise-pills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.65rem; }
-.expertise-pills .pill { display: flex; align-items: center; justify-content: center; text-align: center; white-space: normal; min-width: 0; padding: 0.5rem 0.75rem; }
-.featured-project-image { width: 100%; display: block; aspect-ratio: 16 / 10; object-fit: contain; background: var(--bg-card); }
-@media (max-width: 850px) { .pills-row.expertise-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 400px) { .pills-row.expertise-pills { grid-template-columns: minmax(0, 1fr); } }
+/* Compact featured projects and three natural-width expertise rows */
+.hero-section .hero-bio-followup { margin-top: 0.75rem; }
+.pills-row.expertise-pills { display: flex; flex-direction: column; gap: 0.55rem; }
+.expertise-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.expertise-row .pill { margin: 0; white-space: normal; max-width: 100%; }
