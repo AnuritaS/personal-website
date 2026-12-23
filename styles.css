@@ -248,11 +248,14 @@ html[data-theme="dark"] #quarto-document-content :not(pre) > code {
 
 /* Swapped galleries: a uniform background mosaic and uncropped event photos. */
 .acad-photo-bg.acad-travel-mosaic {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(20, minmax(0, 1fr));
   grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 4px;
   background: var(--bg-accent);
 }
-.acad-travel-mosaic .acad-photo-tile:nth-child(11) { grid-column: 2; }
+/* Fill every row edge to edge: four, five, then four equally tall photos. */
+.acad-travel-mosaic .acad-photo-tile { grid-column: span 5; min-width: 0; min-height: 0; }
+.acad-travel-mosaic .acad-photo-tile:nth-child(n+5):nth-child(-n+9) { grid-column: span 4; }
 .event-photo-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -279,11 +282,12 @@ html[data-theme="dark"] #quarto-document-content :not(pre) > code {
 }
 @media (max-width: 768px) {
   .acad-photo-bg.acad-travel-mosaic {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(0, 1fr));
   }
-  .acad-travel-mosaic .acad-photo-tile:nth-child(11) { grid-column: auto; }
-  .acad-travel-mosaic .acad-photo-tile:nth-child(13) { grid-column: 2; }
+  .acad-travel-mosaic .acad-photo-tile,
+  .acad-travel-mosaic .acad-photo-tile:nth-child(n+5):nth-child(-n+9) { grid-column: span 4; }
+  .acad-travel-mosaic .acad-photo-tile:nth-child(n+10) { grid-column: span 3; }
   .event-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
   .event-photo, .event-photo:nth-child(3n + 2), .event-photo:nth-child(3n) { height: clamp(155px, 40vw, 260px); }
 }
