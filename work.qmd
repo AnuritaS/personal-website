@@ -161,6 +161,7 @@ toc: false
       <span class="pill pill-blue">Event management</span>
       <span class="pill pill-sky">Stata · R · Python</span>
       <span class="pill pill-teal">Stakeholder engagement</span>
+      <span class="pill pill-blue">KPI Dashboards</span>
     </div>
     <div class="expertise-row">
       <span class="pill pill-sky">Product-forward technology policy</span>
@@ -168,7 +169,6 @@ toc: false
       <span class="pill pill-blue">Mixed methods analysis</span>
       <span class="pill pill-sky">Process Improvement</span>
       <span class="pill pill-teal">Executive Communications</span>
-      <span class="pill pill-blue">KPI Dashboards</span>
     </div>
   </div>
 </div>
