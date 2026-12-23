@@ -10,40 +10,11 @@ toc: false
   <div class="hero-inner">
     <h1 id="home-title">Anurita Srivastava</h1>
     <p class="hero-headline">Program Manager · Analytics, Technology &amp; Policy</p>
-    <p class="hero-bio">I build analytics tools, lead cross-functional programs, and use research to guide decisions in technology and public policy.</p>
+    <p class="hero-bio">I like solving problems and building innovative solutions that sit between good intentions and measurable impact. I build analytics tools, lead cross-functional programs, and use research to guide decisions in business strategy and operations.</p>
   </div>
 </header>
 
-<section class="content-section-impact" aria-labelledby="featured-projects">
-  <h2 class="section-divider" id="featured-projects">Featured projects</h2>
-  <div class="grid-3 featured-projects-grid">
-    <article class="portfolio-card">
-      <div class="card-bar bar-teal"></div>
-      <div class="card-body-inner">
-        <p class="card-tag">Grant analytics · Interactive dashboard</p>
-        <h3 class="card-title"><a href="projects/philanthropy-tool.qmd">Philanthropy Portfolio Dashboard</a></h3>
-        <p class="card-desc">I built a dashboard that turns a grant CSV into comparisons of funding concentration, geography, and grant structure.</p>
-      </div>
-    </article>
-    <article class="portfolio-card">
-      <div class="card-bar bar-blue"></div>
-      <div class="card-body-inner">
-        <p class="card-tag">AI evaluation · Python</p>
-        <h3 class="card-title"><a href="projects/agentstress.qmd">AgentStress</a></h3>
-        <p class="card-desc">I built a benchmark that compares how local models respond to approval policies across seven synthetic workplace scenarios.</p>
-      </div>
-    </article>
-    <article class="portfolio-card">
-      <div class="card-bar bar-sky"></div>
-      <div class="card-body-inner">
-        <p class="card-tag">Geospatial analysis · Stata</p>
-        <h3 class="card-title"><a href="projects/stata8.qmd">Tanzania Ward Matching &amp; Spatial Analysis</a></h3>
-        <p class="card-desc">I used shapefile overlaps to match wards across election years and used simulation to study bias from regression controls.</p>
-      </div>
-    </article>
-  </div>
-  <p class="section-action"><a href="projects/index.qmd" class="card-link">Browse all projects</a></p>
-</section>
+
 
 <section class="content-section-impact" aria-labelledby="impact">
   <h2 class="section-divider" id="impact">Impact</h2>
@@ -288,6 +259,40 @@ toc: false
 
     <p class="galaxy-hint">Choose a category to highlight its stars. Hover, tap, or use Tab to read each statistic.</p>
   </div>
+</section>
+
+<section class="content-section-impact" aria-labelledby="featured-projects">
+  <h2 class="section-divider" id="featured-projects">Featured projects</h2>
+  <div class="grid-3 featured-projects-grid">
+    <article class="portfolio-card">
+      <div class="card-bar bar-teal"></div>
+      <img class="featured-project-image" src="assets/project-philanthropy-thumb.png" alt="Screenshot of the grantmaking dashboard" loading="lazy">
+      <div class="card-body-inner">
+        <p class="card-tag">Grant analytics · Interactive dashboard</p>
+        <h3 class="card-title"><a href="projects/philanthropy-tool.qmd">Philanthropy Portfolio Dashboard</a></h3>
+        <p class="card-desc">I built a dashboard that turns a grant CSV into comparisons of funding concentration, geography, and grant structure.</p>
+      </div>
+    </article>
+    <article class="portfolio-card">
+      <div class="card-bar bar-blue"></div>
+      <img class="featured-project-image" src="assets/project-agentstress-thumb.jpg" alt="AgentStress website: How much oversight is enough?" loading="lazy">
+      <div class="card-body-inner">
+        <p class="card-tag">AI evaluation · Python</p>
+        <h3 class="card-title"><a href="projects/agentstress.qmd">AgentStress</a></h3>
+        <p class="card-desc">I built a benchmark that compares how local models respond to approval policies across seven synthetic workplace scenarios.</p>
+      </div>
+    </article>
+    <article class="portfolio-card">
+      <div class="card-bar bar-sky"></div>
+      <img class="featured-project-image" src="assets/project-stata8-thumb.png" alt="Choropleth map from the spatial analysis project" loading="lazy">
+      <div class="card-body-inner">
+        <p class="card-tag">Geospatial analysis · Stata</p>
+        <h3 class="card-title"><a href="projects/stata8.qmd">Tanzania Ward Matching &amp; Spatial Analysis</a></h3>
+        <p class="card-desc">I used shapefile overlaps to match wards across election years and used simulation to study bias from regression controls.</p>
+      </div>
+    </article>
+  </div>
+  <p class="section-action"><a href="projects/index.qmd" class="card-link">Browse all projects</a></p>
 </section>
 
 <div class="content-section-impact">

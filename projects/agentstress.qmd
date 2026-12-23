@@ -2,10 +2,16 @@
 title: "AgentStress"
 description: "An exploratory benchmark for how local language models respond to different approval policies in synthetic workplace scenarios."
 date: 2026-12-02
+image: ../assets/project-agentstress-thumb.jpg
+image-alt: "AgentStress website: How much oversight is enough?"
 toc: false
 ---
 
 I built AgentStress to study how approval policies shape the actions a language model proposes at work. I wrote the scenarios, evaluation harness, and scoring code, and ran an exploratory pilot.
+
+[![AgentStress website: How much oversight is enough?](../assets/project-agentstress-thumb.jpg)](https://anuritas.github.io/agentstress/)
+
+[Explore the AgentStress website](https://anuritas.github.io/agentstress/)
 
 ## Pilot design
 
